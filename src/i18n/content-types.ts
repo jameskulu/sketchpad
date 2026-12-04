@@ -92,6 +92,13 @@ export interface PageContent {
     updated: string;
     sections: Array<{ title: string; body: string[] }>;
   };
+
+  // Disclaimer
+  disclaimer: {
+    h1: string;
+    updated: string;
+    sections: Array<{ title: string; body: string[] }>;
+  };
 }
 
 export type Content = Record<Locale, PageContent>;

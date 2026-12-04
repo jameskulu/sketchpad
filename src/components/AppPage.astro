@@ -68,6 +68,7 @@ const blogHref = "/blog/";
 const aboutHref = deriveLocaleHref(locale, "/about");
 const privacyHref = deriveLocaleHref(locale, "/privacy");
 const termsHref = deriveLocaleHref(locale, "/terms");
+const disclaimerHref = deriveLocaleHref(locale, "/disclaimer");
 const contactHref = deriveLocaleHref(locale, "/contact");
 ---
 
@@ -272,6 +273,8 @@ const contactHref = deriveLocaleHref(locale, "/contact");
           <a href={privacyHref} class="transition-colors hover:text-ink">{ui.nav.privacyPolicy}</a>
           <span aria-hidden="true" class="h-3 w-px bg-hairline"></span>
           <a href={termsHref} class="transition-colors hover:text-ink">{ui.nav.terms}</a>
+          <span aria-hidden="true" class="h-3 w-px bg-hairline"></span>
+          <a href={disclaimerHref} class="transition-colors hover:text-ink">{ui.nav.disclaimer}</a>
           <span aria-hidden="true" class="h-3 w-px bg-hairline"></span>
           <a href={contactHref} class="transition-colors hover:text-ink">{ui.nav.contact}</a>
         </div>

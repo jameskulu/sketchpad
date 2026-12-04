@@ -8,7 +8,7 @@ import type { Locale } from "../i18n/locales";
 import { deriveLocaleHref } from "../i18n/locales";
 
 interface Props {
-  section: "about" | "contact" | "privacy" | "terms";
+  section: "about" | "contact" | "privacy" | "terms" | "disclaimer";
   locale: Locale;
   content: PageContent;
 }
@@ -22,6 +22,7 @@ const titleMap: Record<string, string> = {
   contact: content.contact.h1,
   privacy: content.privacy.h1,
   terms: content.terms.h1,
+  disclaimer: content.disclaimer.h1,
 };
 const title = titleMap[section];
 const description = getInfoMetaDescription(section, locale);
@@ -31,6 +32,7 @@ const infoTabs = [
   { id: "contact", label: ui.nav.contact, href: deriveLocaleHref(locale, "/contact") },
   { id: "privacy", label: ui.nav.privacyPolicy, href: deriveLocaleHref(locale, "/privacy") },
   { id: "terms", label: ui.nav.terms, href: deriveLocaleHref(locale, "/terms") },
+  { id: "disclaimer", label: ui.nav.disclaimer, href: deriveLocaleHref(locale, "/disclaimer") },
 ];
 
 const privacyHref = deriveLocaleHref(locale, "/privacy");
@@ -198,6 +200,20 @@ const h1 = "text-2xl font-bold tracking-tight text-ink sm:text-3xl";
       <p class={p}>{content.terms.updated}</p>
 
       {content.terms.sections.map((sec) => (
+        <div>
+          <h2 class={h2}>{sec.title}</h2>
+          {sec.body.map((para) => <p class={p}>{para}</p>)}
+        </div>
+      ))}
+    </>
+  )}
+
+  {section === "disclaimer" && (
+    <>
+      <h1 class={h1}>{content.disclaimer.h1}</h1>
+      <p class={p}>{content.disclaimer.updated}</p>
+
+      {content.disclaimer.sections.map((sec) => (
         <div>
           <h2 class={h2}>{sec.title}</h2>
           {sec.body.map((para) => <p class={p}>{para}</p>)}

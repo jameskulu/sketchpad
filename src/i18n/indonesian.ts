@@ -5,7 +5,7 @@ import type { ToolPageContentMap, ToolRelatedInfo } from "./tool-content-types";
 
 export const indonesianUI: UIStrings = {
   siteName: "Sketchpad",
-  nav: { blog: "Blog", about: "Tentang", privacyPolicy: "Kebijakan Privasi", terms: "Syarat dan Ketentuan", contact: "Hubungi Kami" },
+  nav: { blog: "Blog", about: "Tentang", privacyPolicy: "Kebijakan Privasi", terms: "Syarat dan Ketentuan", disclaimer: "Penafian", contact: "Hubungi Kami" },
   footer: { openSketchpad: "Buka sketchpad", copyright: (year) => `© ${year} Sketchpad` },
   canvas: {
     downloadPng: "Unduh PNG (Ctrl+D)", downloadPngShort: "Unduh PNG", palette: "Buka panel alat",
@@ -196,6 +196,19 @@ export const indonesianContent: PageContent = {
     changes: ["Jika kami mengubah kebijakan ini, versi yang diperbarui akan dipublikasikan di halaman ini dengan tanggal pembaruan yang baru."],
     contactHeading: "Hubungi kami",
     contact: ["Punya pertanyaan tentang kebijakan privasi ini atau hak data Anda? Hubungi kami di"],
+  },
+  disclaimer: {
+    h1: "Penafian",
+    updated: "Terakhir diperbarui: Desember 2026. Penafian ini menjelaskan batasan informasi, alat, dan layanan yang disediakan Simple Sketchpad.",
+    sections: [
+      { title: "1. Hanya informasi umum", body: ["Simple Sketchpad disediakan untuk tujuan informasi, pendidikan, dan kreatif secara umum. Meskipun kami berupaya menjaga situs tetap tersedia dan alat gambar tetap andal, kami tidak menjamin bahwa konten, panduan, atau fitur bersifat lengkap, akurat, atau sesuai dengan situasi khusus Anda."] },
+      { title: "2. Bukan nasihat profesional", body: ["Tidak ada bagian dari situs ini yang merupakan nasihat hukum, keuangan, medis, arsitektur, teknik, atau nasihat profesional lainnya. Diagram, sketsa, templat, dan tutorial hanya bersifat ilustratif dan tidak boleh dijadikan dasar untuk keputusan penting terkait keselamatan, hukum, atau yang diatur."] },
+      { title: "3. Gambar dan konten Anda", body: ["Anda bertanggung jawab atas gambar, teks, dan berkas yang Anda buat, simpan, atau ekspor. Karena kanvas berjalan di peramban Anda, Anda harus menyimpan cadangan sendiri; menghapus data peramban atau berganti perangkat dapat menghapus karya yang tersimpan secara permanen."] },
+      { title: "4. Tanpa jaminan", body: ["Layanan disediakan \"sebagaimana adanya\" dan \"sesuai ketersediaan\", tanpa jaminan apa pun, baik tersurat maupun tersirat. Kami tidak menjamin akses tanpa gangguan, operasi bebas kesalahan, atau perbaikan atas kekurangan."] },
+      { title: "5. Tautan eksternal dan iklan", body: ["Situs dapat memuat tautan ke situs pihak ketiga dan menampilkan iklan yang disajikan oleh mitra seperti Google AdSense. Kami tidak mengendalikan dan tidak bertanggung jawab atas konten, praktik privasi, atau produk pihak ketiga. Iklan bukan merupakan dukungan."] },
+      { title: "6. Batasan tanggung jawab", body: ["Sejauh diizinkan oleh hukum, Simple Sketchpad dan para kontributornya tidak bertanggung jawab atas kerugian tidak langsung, insidental, khusus, konsekuensial, atau punitif, maupun kehilangan data, keuntungan, atau reputasi yang timbul dari penggunaan layanan."] },
+      { title: "7. Kontak", body: ["Jika Anda memiliki pertanyaan tentang penafian ini, hubungi kami di hello@simplesketchpad.com."] },
+    ],
   },
   terms: {
     h1: "Syarat dan Ketentuan", updated: "Terakhir diperbarui: September 2026. Syarat ini mengatur penggunaan situs dan layanan Simple Sketchpad. Dengan menggunakannya, kamu menyetujui syarat ini.",

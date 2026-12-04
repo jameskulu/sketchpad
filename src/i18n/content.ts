@@ -252,6 +252,19 @@ export const CONTENT: Content = {
       contactHeading: "Contact",
       contact: ["Questions about this policy or your privacy rights? Reach us at"],
     },
+    disclaimer: {
+      h1: "Disclaimer",
+      updated: "Last updated: December 2026. This disclaimer explains the limits of the information, tools, and services provided by Simple Sketchpad.",
+      sections: [
+        { title: "1. General information only", body: ["Simple Sketchpad is provided for general informational, educational, and creative purposes. While we work to keep the site available and the drawing tools reliable, we make no representation that any content, guide, or feature is complete, accurate, or suitable for your specific situation."] },
+        { title: "2. No professional advice", body: ["Nothing on this website constitutes legal, financial, medical, architectural, engineering, or other professional advice. Diagrams, sketches, templates, and tutorials are illustrative only and should not be relied on for safety-critical, legal, or regulated decisions."] },
+        { title: "3. Your drawings and content", body: ["You are responsible for the drawings, text, and files you create, save, or export. Because the canvas runs in your browser, you must keep your own backups; clearing browser data or changing devices may permanently remove saved work."] },
+        { title: "4. No warranty", body: ["The service is provided \"as is\" and \"as available\", without warranties of any kind, express or implied. We do not guarantee uninterrupted access, error-free operation, or that defects will be corrected."] },
+        { title: "5. External links and advertising", body: ["The site may contain links to third-party websites and display advertising served by partners such as Google AdSense. We do not control and are not responsible for the content, privacy practices, or products of third parties. Advertisements do not constitute endorsements."] },
+        { title: "6. Limitation of liability", body: ["To the fullest extent permitted by law, Simple Sketchpad and its contributors are not liable for any indirect, incidental, special, consequential, or punitive damages, or for loss of data, profits, or goodwill arising from your use of the service."] },
+        { title: "7. Contact", body: ["If you have questions about this disclaimer, contact us at hello@simplesketchpad.com."] },
+      ],
+    },
     terms: {
       h1: "Terms & Conditions",
       updated: "Last updated: September 2026. These Terms & Conditions (\"Terms\") govern your use of Simple Sketchpad (\"we\", \"us\", or \"our\") — the website and its online sketchpad service. By accessing or using the service, you agree to be bound by these Terms. If you do not agree, please do not use the service.",
@@ -394,6 +407,19 @@ export const CONTENT: Content = {
       changes: ["Si cambiamos esta política, la versión actualizada se publicará en esta página con una nueva fecha de última actualización."],
       contactHeading: "Contacto",
       contact: ["¿Preguntas sobre esta política o tus derechos de privacidad? Escríbenos a"],
+    },
+    disclaimer: {
+      h1: "Aviso legal",
+      updated: "Última actualización: diciembre de 2026. Este aviso legal explica los límites de la información, las herramientas y los servicios que ofrece Simple Sketchpad.",
+      sections: [
+        { title: "1. Solo información general", body: ["Simple Sketchpad se ofrece con fines informativos, educativos y creativos generales. Aunque procuramos mantener el sitio disponible y las herramientas de dibujo fiables, no garantizamos que el contenido, las guías o las funciones sean completos, exactos o adecuados para tu situación concreta."] },
+        { title: "2. No constituye asesoramiento profesional", body: ["Nada de lo publicado en este sitio constituye asesoramiento legal, financiero, médico, arquitectónico, de ingeniería ni de otra índole profesional. Los diagramas, bocetos, plantillas y tutoriales son solo ilustrativos y no deben utilizarse para decisiones críticas de seguridad, legales o reguladas."] },
+        { title: "3. Tus dibujos y contenidos", body: ["Eres responsable de los dibujos, textos y archivos que crees, guardes o exportes. Como el lienzo funciona en tu navegador, debes mantener tus propias copias de seguridad; borrar los datos del navegador o cambiar de dispositivo puede eliminar el trabajo guardado de forma permanente."] },
+        { title: "4. Sin garantías", body: ["El servicio se presta «tal cual» y «según disponibilidad», sin garantías de ningún tipo, expresas o implícitas. No garantizamos un acceso ininterrumpido, un funcionamiento libre de errores ni que se corrijan los defectos."] },
+        { title: "5. Enlaces externos y publicidad", body: ["El sitio puede incluir enlaces a sitios de terceros y mostrar publicidad servida por socios como Google AdSense. No controlamos ni somos responsables del contenido, las prácticas de privacidad o los productos de terceros. Los anuncios no constituyen una recomendación."] },
+        { title: "6. Limitación de responsabilidad", body: ["En la máxima medida permitida por la ley, Simple Sketchpad y sus colaboradores no serán responsables de daños indirectos, incidentales, especiales, consecuentes o punitivos, ni de la pérdida de datos, beneficios o fondo de comercio derivada del uso del servicio."] },
+        { title: "7. Contacto", body: ["Si tienes preguntas sobre este aviso legal, escríbenos a hello@simplesketchpad.com."] },
+      ],
     },
     terms: {
       h1: "Términos y Condiciones",
@@ -542,6 +568,19 @@ export const CONTENT: Content = {
       contactHeading: "お問い合わせ",
       contact: ["このポリシーやプライバシーに関する権利について質問がありますか？下記までご連絡ください。"],
     },
+    disclaimer: {
+      h1: "免責事項",
+      updated: "最終更新：2026年12月。本免責事項は、Simple Sketchpad が提供する情報、ツール、サービスに関する制限事項を説明するものです。",
+      sections: [
+        { title: "1. 一般的な情報提供のみ", body: ["Simple Sketchpad は、一般的な情報提供、教育、創作を目的として提供されています。当サイトの継続的な提供と描画ツールの信頼性向上に努めていますが、コンテンツ、ガイド、機能が完全、正確、またはお客様の特定の状況に適していることを保証するものではありません。"] },
+        { title: "2. 専門的助言ではありません", body: ["本サイトの内容は、法律、金融、医療、建築、工学、その他の専門的助言を構成するものではありません。図、スケッチ、テンプレート、チュートリアルは説明目的であり、安全上重要な判断、法的判断、規制対象の判断に依拠すべきではありません。"] },
+        { title: "3. お客様の描画とコンテンツ", body: ["お客様が作成、保存、書き出しする描画、テキスト、ファイルについてはお客様が責任を負います。キャンバスはブラウザ上で動作するため、ご自身でバックアップを保管してください。ブラウザのデータを消去したり、別の端末に変更したりすると、保存された作品が完全に失われる場合があります。"] },
+        { title: "4. 保証の否認", body: ["本サービスは「現状有姿」かつ「提供可能な範囲」で提供され、明示または黙示を問わずいかなる保証も行いません。中断のないアクセス、エラーのない動作、欠陥の修正を保証するものではありません。"] },
+        { title: "5. 外部リンクと広告", body: ["本サイトには第三者サイトへのリンクや、Google AdSense などのパートナーが配信する広告が含まれる場合があります。第三者のコンテンツ、プライバシー慣行、製品を管理するものではなく、責任を負いません。広告は推奨を意味するものではありません。"] },
+        { title: "6. 責任の制限", body: ["法律で認められる最大限の範囲において、Simple Sketchpad およびその寄稿者は、本サービスの利用に起因する間接的、偶発的、特別、結果的、または懲罰的損害、ならびにデータ、利益、信用の損失について責任を負いません。"] },
+        { title: "7. お問い合わせ", body: ["本免責事項についてご質問がある場合は、hello@simplesketchpad.com までお問い合わせください。"] },
+      ],
+    },
     terms: {
       h1: "利用規約",
       updated: "最終更新：2026年9月。本利用規約（「規約」）は、Simple Sketchpad（「当社」）— 本ウェブサイトおよびそのオンラインスケッチパッドサービス — のご利用に適用されます。本サービスにアクセスまたは利用することで、本規約に拘束されることに同意したものとみなされます。同意されない場合は、本サービスを利用しないでください。",
@@ -688,6 +727,19 @@ export const CONTENT: Content = {
       changes: ["Si nous modifions cette politique, la version mise à jour sera publiée sur cette page avec une nouvelle date."],
       contactHeading: "Contact",
       contact: ["Des questions sur cette politique ou vos droits à la vie privée ? Contactez-nous à"],
+    },
+    disclaimer: {
+      h1: "Avis de non-responsabilité",
+      updated: "Dernière mise à jour : décembre 2026. Cet avis de non-responsabilité explique les limites des informations, outils et services fournis par Simple Sketchpad.",
+      sections: [
+        { title: "1. Informations générales uniquement", body: ["Simple Sketchpad est fourni à des fins d'information, d'éducation et de création générales. Nous nous efforçons de maintenir le site disponible et les outils de dessin fiables, mais nous ne garantissons pas que les contenus, guides ou fonctionnalités soient complets, exacts ou adaptés à votre situation particulière."] },
+        { title: "2. Aucun conseil professionnel", body: ["Rien sur ce site ne constitue un conseil juridique, financier, médical, architectural, d'ingénierie ou autre conseil professionnel. Les schémas, croquis, modèles et tutoriels sont fournis à titre illustratif et ne doivent pas servir de base à des décisions critiques en matière de sécurité, juridiques ou réglementées."] },
+        { title: "3. Vos dessins et contenus", body: ["Vous êtes responsable des dessins, textes et fichiers que vous créez, enregistrez ou exportez. Le canevas fonctionnant dans votre navigateur, vous devez conserver vos propres sauvegardes ; effacer les données du navigateur ou changer d'appareil peut supprimer définitivement le travail enregistré."] },
+        { title: "4. Absence de garantie", body: ["Le service est fourni « en l'état » et « selon disponibilité », sans garantie d'aucune sorte, expresse ou implicite. Nous ne garantissons pas un accès ininterrompu, un fonctionnement sans erreur ni la correction des défauts."] },
+        { title: "5. Liens externes et publicité", body: ["Le site peut contenir des liens vers des sites tiers et afficher des publicités diffusées par des partenaires tels que Google AdSense. Nous ne contrôlons pas et ne sommes pas responsables du contenu, des pratiques de confidentialité ou des produits de tiers. Les publicités ne constituent pas des recommandations."] },
+        { title: "6. Limitation de responsabilité", body: ["Dans toute la mesure permise par la loi, Simple Sketchpad et ses contributeurs ne sauraient être tenus responsables des dommages indirects, accessoires, spéciaux, consécutifs ou punitifs, ni de la perte de données, de bénéfices ou de clientèle résultant de votre utilisation du service."] },
+        { title: "7. Contact", body: ["Si vous avez des questions concernant cet avis, contactez-nous à hello@simplesketchpad.com."] },
+      ],
     },
     terms: {
       h1: "Conditions d'utilisation",
@@ -836,6 +888,19 @@ export const CONTENT: Content = {
       contactHeading: "Kontakt",
       contact: ["Fragen zu dieser Datenschutzerklärung oder Ihren Datenschutzrechten? Erreiche uns unter"],
     },
+    disclaimer: {
+      h1: "Haftungsausschluss",
+      updated: "Zuletzt aktualisiert: Dezember 2026. Dieser Haftungsausschluss erläutert die Grenzen der von Simple Sketchpad bereitgestellten Informationen, Tools und Dienste.",
+      sections: [
+        { title: "1. Nur allgemeine Informationen", body: ["Simple Sketchpad wird zu allgemeinen Informations-, Bildungs- und Kreativzwecken bereitgestellt. Wir bemühen uns, die Website verfügbar und die Zeichenwerkzeuge zuverlässig zu halten, übernehmen jedoch keine Zusicherung, dass Inhalte, Anleitungen oder Funktionen vollständig, korrekt oder für Ihre besondere Situation geeignet sind."] },
+        { title: "2. Keine professionelle Beratung", body: ["Nichts auf dieser Website stellt eine rechtliche, finanzielle, medizinische, architektonische, technische oder sonstige professionelle Beratung dar. Diagramme, Skizzen, Vorlagen und Tutorials dienen nur zur Veranschaulichung und sollten nicht für sicherheitskritische, rechtliche oder regulierte Entscheidungen herangezogen werden."] },
+        { title: "3. Ihre Zeichnungen und Inhalte", body: ["Sie sind verantwortlich für die Zeichnungen, Texte und Dateien, die Sie erstellen, speichern oder exportieren. Da die Leinwand in Ihrem Browser läuft, müssen Sie eigene Sicherungskopien aufbewahren; das Löschen von Browserdaten oder ein Gerätewechsel kann gespeicherte Arbeiten dauerhaft entfernen."] },
+        { title: "4. Keine Gewährleistung", body: ["Der Dienst wird „wie besehen“ und „wie verfügbar“ bereitgestellt, ohne Gewährleistung jeglicher Art, ob ausdrücklich oder stillschweigend. Wir garantieren keinen unterbrechungsfreien Zugang, keinen fehlerfreien Betrieb und keine Behebung von Mängeln."] },
+        { title: "5. Externe Links und Werbung", body: ["Die Website kann Links zu Websites Dritter enthalten und Werbung von Partnern wie Google AdSense anzeigen. Wir kontrollieren Inhalte, Datenschutzpraktiken oder Produkte Dritter nicht und sind dafür nicht verantwortlich. Werbung stellt keine Empfehlung dar."] },
+        { title: "6. Haftungsbeschränkung", body: ["Soweit gesetzlich zulässig, haften Simple Sketchpad und seine Mitwirkenden nicht für indirekte, zufällige, besondere, Folge- oder Strafschäden oder für den Verlust von Daten, Gewinnen oder Goodwill, die aus Ihrer Nutzung des Dienstes entstehen."] },
+        { title: "7. Kontakt", body: ["Wenn Sie Fragen zu diesem Haftungsausschluss haben, kontaktieren Sie uns unter hello@simplesketchpad.com."] },
+      ],
+    },
     terms: {
       h1: "Allgemeine Geschäftsbedingungen",
       updated: "Zuletzt aktualisiert: September 2026. Diese Bedingungen (\"AGB\") regeln deine Nutzung von Simple Sketchpad (\"wir\") – der Website und ihres Online-Sketchpad-Dienstes. Durch den Zugriff auf oder die Nutzung des Dienstes erklärst du dich mit diesen Bedingungen einverstanden. Wenn du nicht einverstanden bist, nutze den Dienst bitte nicht.",
@@ -982,6 +1047,19 @@ export const CONTENT: Content = {
       changes: ["Se alterarmos esta política, a versão atualizada será publicada nesta página com nova data."],
       contactHeading: "Contato",
       contact: ["Perguntas sobre esta política ou seus direitos de privacidade? Fale conosco em"],
+    },
+    disclaimer: {
+      h1: "Aviso legal",
+      updated: "Última atualização: dezembro de 2026. Este aviso legal explica os limites das informações, ferramentas e serviços fornecidos pelo Simple Sketchpad.",
+      sections: [
+        { title: "1. Apenas informações gerais", body: ["O Simple Sketchpad é fornecido para fins informativos, educacionais e criativos gerais. Embora trabalhemos para manter o site disponível e as ferramentas de desenho confiáveis, não garantimos que qualquer conteúdo, guia ou recurso seja completo, preciso ou adequado à sua situação específica."] },
+        { title: "2. Não é aconselhamento profissional", body: ["Nada neste site constitui aconselhamento jurídico, financeiro, médico, arquitetônico, de engenharia ou de outra natureza profissional. Diagramas, esboços, modelos e tutoriais são apenas ilustrativos e não devem ser usados para decisões críticas de segurança, jurídicas ou regulamentadas."] },
+        { title: "3. Seus desenhos e conteúdos", body: ["Você é responsável pelos desenhos, textos e arquivos que cria, salva ou exporta. Como a tela funciona no seu navegador, você deve manter seus próprios backups; limpar os dados do navegador ou trocar de dispositivo pode remover permanentemente o trabalho salvo."] },
+        { title: "4. Sem garantias", body: ["O serviço é fornecido \"como está\" e \"conforme disponível\", sem garantias de qualquer tipo, expressas ou implícitas. Não garantimos acesso ininterrupto, funcionamento livre de erros ou correção de defeitos."] },
+        { title: "5. Links externos e publicidade", body: ["O site pode conter links para sites de terceiros e exibir anúncios veiculados por parceiros como o Google AdSense. Não controlamos nem somos responsáveis pelo conteúdo, pelas práticas de privacidade ou pelos produtos de terceiros. Os anúncios não constituem endosso."] },
+        { title: "6. Limitação de responsabilidade", body: ["Na máxima extensão permitida por lei, o Simple Sketchpad e seus colaboradores não são responsáveis por danos indiretos, incidentais, especiais, consequenciais ou punitivos, nem por perda de dados, lucros ou reputação decorrente do uso do serviço."] },
+        { title: "7. Contato", body: ["Se você tiver dúvidas sobre este aviso, entre em contato pelo e-mail hello@simplesketchpad.com."] },
+      ],
     },
     terms: {
       h1: "Termos e Condições",
@@ -1130,6 +1208,19 @@ export const CONTENT: Content = {
       contactHeading: "문의",
       contact: ["본 방침이나 개인정보 권리에 대한 질문이 있으신가요? 아래로 연락해 주세요."],
     },
+    disclaimer: {
+      h1: "면책 조항",
+      updated: "최종 업데이트: 2026년 12월. 본 면책 조항은 Simple Sketchpad가 제공하는 정보, 도구 및 서비스의 한계를 설명합니다.",
+      sections: [
+        { title: "1. 일반 정보 제공 목적", body: ["Simple Sketchpad는 일반적인 정보 제공, 교육 및 창작 목적으로 제공됩니다. 사이트를 안정적으로 유지하고 그리기 도구의 신뢰성을 높이기 위해 노력하지만, 콘텐츠, 가이드 또는 기능이 완전하거나 정확하거나 귀하의 특정 상황에 적합하다고 보증하지 않습니다."] },
+        { title: "2. 전문적 조언이 아님", body: ["이 웹사이트의 어떤 내용도 법률, 금융, 의료, 건축, 공학 또는 기타 전문적 조언을 구성하지 않습니다. 다이어그램, 스케치, 템플릿 및 튜토리얼은 예시일 뿐이며 안전이 중요한 결정, 법적 결정 또는 규제 대상 결정에 의존해서는 안 됩니다."] },
+        { title: "3. 귀하의 그림과 콘텐츠", body: ["귀하가 만들거나 저장하거나 내보내는 그림, 텍스트 및 파일에 대한 책임은 귀하에게 있습니다. 캔버스가 브라우저에서 실행되므로 직접 백업을 보관해야 하며, 브라우저 데이터를 지우거나 기기를 변경하면 저장된 작업이 영구적으로 삭제될 수 있습니다."] },
+        { title: "4. 보증 없음", body: ["본 서비스는 명시적이든 묵시적이든 어떠한 보증도 없이 \"있는 그대로\" 및 \"제공 가능한 상태\"로 제공됩니다. 중단 없는 접속, 오류 없는 작동 또는 결함 수정을 보장하지 않습니다."] },
+        { title: "5. 외부 링크 및 광고", body: ["이 사이트에는 제3자 웹사이트 링크가 포함되거나 Google AdSense와 같은 파트너가 제공하는 광고가 표시될 수 있습니다. 당사는 제3자의 콘텐츠, 개인정보 보호 관행 또는 제품을 통제하지 않으며 이에 대해 책임지지 않습니다. 광고는 보증을 의미하지 않습니다."] },
+        { title: "6. 책임의 제한", body: ["법이 허용하는 최대 범위 내에서 Simple Sketchpad 및 기여자는 서비스 이용으로 인해 발생하는 간접적, 우발적, 특별, 결과적 또는 징벌적 손해나 데이터, 이익 또는 영업권의 손실에 대해 책임지지 않습니다."] },
+        { title: "7. 문의", body: ["본 면책 조항에 대해 궁금한 점이 있으면 hello@simplesketchpad.com으로 문의해 주세요."] },
+      ],
+    },
     terms: {
       h1: "이용약관",
       updated: "최종 업데이트: 2026년 9월. 본 이용약관(\"약관\")은 Simple Sketchpad(\"저희\")와 해당 웹사이트 및 온라인 스케치패드 서비스의 이용에 적용됩니다. 서비스에 접근하거나 이용함으로써 본 약관에 동의하게 됩니다. 동의하지 않으시면 서비스를 이용하지 마십시오.",
@@ -1276,6 +1367,19 @@ export const CONTENT: Content = {
       changes: ["Se modifichiamo questa informativa, la versione aggiornata verrà pubblicata su questa pagina con una nuova data."],
       contactHeading: "Contatti",
       contact: ["Domande su questa informativa o sui tuoi diritti di privacy? Contattaci a"],
+    },
+    disclaimer: {
+      h1: "Dichiarazione di non responsabilità",
+      updated: "Ultimo aggiornamento: dicembre 2026. La presente dichiarazione spiega i limiti delle informazioni, degli strumenti e dei servizi forniti da Simple Sketchpad.",
+      sections: [
+        { title: "1. Solo informazioni generali", body: ["Simple Sketchpad è fornito per scopi informativi, educativi e creativi generali. Pur impegnandoci a mantenere il sito disponibile e gli strumenti di disegno affidabili, non garantiamo che contenuti, guide o funzionalità siano completi, accurati o adatti alla tua specifica situazione."] },
+        { title: "2. Nessuna consulenza professionale", body: ["Niente su questo sito costituisce consulenza legale, finanziaria, medica, architettonica, ingegneristica o di altra natura professionale. Diagrammi, schizzi, modelli e tutorial sono solo illustrativi e non devono essere usati per decisioni critiche per la sicurezza, legali o regolamentate."] },
+        { title: "3. I tuoi disegni e contenuti", body: ["Sei responsabile dei disegni, dei testi e dei file che crei, salvi o esporti. Poiché la tela funziona nel tuo browser, devi conservare i tuoi backup; cancellare i dati del browser o cambiare dispositivo può rimuovere definitivamente il lavoro salvato."] },
+        { title: "4. Nessuna garanzia", body: ["Il servizio è fornito \"così com'è\" e \"come disponibile\", senza garanzie di alcun tipo, esplicite o implicite. Non garantiamo accesso ininterrotto, funzionamento privo di errori o correzione dei difetti."] },
+        { title: "5. Link esterni e pubblicità", body: ["Il sito può contenere link a siti di terze parti e mostrare pubblicità fornite da partner come Google AdSense. Non controlliamo e non siamo responsabili dei contenuti, delle pratiche sulla privacy o dei prodotti di terze parti. Gli annunci non costituiscono un'approvazione."] },
+        { title: "6. Limitazione di responsabilità", body: ["Nella misura massima consentita dalla legge, Simple Sketchpad e i suoi collaboratori non sono responsabili per danni indiretti, incidentali, speciali, consequenziali o punitivi, né per la perdita di dati, profitti o avviamento derivante dall'uso del servizio."] },
+        { title: "7. Contatti", body: ["Per domande sulla presente dichiarazione, contattaci all'indirizzo hello@simplesketchpad.com."] },
+      ],
     },
     terms: {
       h1: "Termini e Condizioni",
@@ -1443,6 +1547,19 @@ export const CONTENT: Content = {
       changes: ["如果我们更改本政策，更新后的版本将发布在此页面上，并标注新的“最后更新”日期。"],
       contactHeading: "联系方式",
       contact: ["对本政策或您的隐私权利有疑问？请通过以下方式联系我们："],
+    },
+    disclaimer: {
+      h1: "免责声明",
+      updated: "最后更新：2026年12月。本免责声明说明 Simple Sketchpad 所提供信息、工具和服务的限制。",
+      sections: [
+        { title: "1. 仅供一般参考", body: ["Simple Sketchpad 仅供一般信息、教育和创作目的使用。我们努力保持网站可用并确保绘图工具可靠，但不保证任何内容、指南或功能完整、准确或适合您的具体情况。"] },
+        { title: "2. 不构成专业建议", body: ["本网站的任何内容均不构成法律、财务、医疗、建筑、工程或其他专业建议。图表、草图、模板和教程仅作示意，不应作为安全关键、法律或受监管决策的依据。"] },
+        { title: "3. 您的绘图和内容", body: ["您对所创建、保存或导出的绘图、文本和文件负责。由于画布在您的浏览器中运行，您必须自行保留备份；清除浏览器数据或更换设备可能会永久删除已保存的作品。"] },
+        { title: "4. 不作任何保证", body: ["本服务按“现状”和“可用”状态提供，不作任何明示或暗示的保证。我们不保证访问不中断、运行无错误或缺陷会被修复。"] },
+        { title: "5. 外部链接和广告", body: ["本网站可能包含第三方网站链接，并展示由 Google AdSense 等合作伙伴投放的广告。我们不控制也不对第三方的内容、隐私做法或产品负责。广告不构成背书。"] },
+        { title: "6. 责任限制", body: ["在法律允许的最大范围内，Simple Sketchpad 及其贡献者不对因使用本服务而产生的任何间接、附带、特殊、后果性或惩罚性损害，或数据、利润、商誉损失承担责任。"] },
+        { title: "7. 联系我们", body: ["如对本免责声明有任何疑问，请通过 hello@simplesketchpad.com 联系我们。"] },
+      ],
     },
     terms: {
       h1: "条款和条件",

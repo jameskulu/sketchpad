@@ -1,0 +1,7 @@
+---
+import InfoPage from "../components/InfoPage.astro";
+import { CONTENT } from "../i18n/content";
+import { DEFAULT_LOCALE } from "../i18n/locales";
+---
+
+<InfoPage section="disclaimer" locale={DEFAULT_LOCALE} content={CONTENT[DEFAULT_LOCALE]} />

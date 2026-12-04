@@ -10,6 +10,7 @@ export interface UIStrings {
     about: string;
     privacyPolicy: string;
     terms: string;
+    disclaimer: string;
     contact: string;
   };
   footer: {
@@ -110,7 +111,7 @@ export type UI = Record<Locale, UIStrings>;
 
 const en: UIStrings = {
   siteName: "Sketchpad",
-  nav: { blog: "Blog", about: "About", privacyPolicy: "Privacy Policy", terms: "Terms & Conditions", contact: "Contact Us" },
+  nav: { blog: "Blog", about: "About", privacyPolicy: "Privacy Policy", terms: "Terms & Conditions", disclaimer: "Disclaimer", contact: "Contact Us" },
   footer: { openSketchpad: "Open sketchpad", copyright: (y) => `© ${y} Sketchpad` },
   canvas: {
     downloadPng: "Download PNG (Ctrl+D)",
@@ -205,7 +206,7 @@ export const UI: UI = {
   en,
   es: {
     siteName: "Sketchpad",
-    nav: { blog: "Blog", about: "Acerca de", privacyPolicy: "Política de Privacidad", terms: "Términos y Condiciones", contact: "Contacto" },
+    nav: { blog: "Blog", about: "Acerca de", privacyPolicy: "Política de Privacidad", terms: "Términos y Condiciones", disclaimer: "Aviso legal", contact: "Contacto" },
     footer: { openSketchpad: "Abrir el sketchpad", copyright: (y) => `© ${y} Sketchpad` },
     canvas: {
       downloadPng: "Descargar PNG (Ctrl+D)",
@@ -296,7 +297,7 @@ export const UI: UI = {
   },
   ja: {
     siteName: "Sketchpad",
-    nav: { blog: "ブログ", about: "概要", privacyPolicy: "プライバシーポリシー", terms: "利用規約", contact: "お問い合わせ" },
+    nav: { blog: "ブログ", about: "概要", privacyPolicy: "プライバシーポリシー", terms: "利用規約", disclaimer: "免責事項", contact: "お問い合わせ" },
     footer: { openSketchpad: "スケッチパッドを開く", copyright: (y) => `© ${y} Sketchpad` },
     canvas: {
       downloadPng: "PNGをダウンロード (Ctrl+D)",
@@ -387,7 +388,7 @@ export const UI: UI = {
   },
   fr: {
     siteName: "Sketchpad",
-    nav: { blog: "Blog", about: "À propos", privacyPolicy: "Politique de confidentialité", terms: "Conditions d'utilisation", contact: "Contact" },
+    nav: { blog: "Blog", about: "À propos", privacyPolicy: "Politique de confidentialité", terms: "Conditions d'utilisation", disclaimer: "Avis de non-responsabilité", contact: "Contact" },
     footer: { openSketchpad: "Ouvrir le sketchpad", copyright: (y) => `© ${y} Sketchpad` },
     canvas: {
       downloadPng: "Télécharger PNG (Ctrl+D)",
@@ -478,7 +479,7 @@ export const UI: UI = {
   },
   de: {
     siteName: "Sketchpad",
-    nav: { blog: "Blog", about: "Über uns", privacyPolicy: "Datenschutz", terms: "AGB", contact: "Kontakt" },
+    nav: { blog: "Blog", about: "Über uns", privacyPolicy: "Datenschutz", terms: "AGB", disclaimer: "Haftungsausschluss", contact: "Kontakt" },
     footer: { openSketchpad: "Sketchpad öffnen", copyright: (y) => `© ${y} Sketchpad` },
     canvas: {
       downloadPng: "PNG herunterladen (Ctrl+D)",
@@ -569,7 +570,7 @@ export const UI: UI = {
   },
   pt: {
     siteName: "Sketchpad",
-    nav: { blog: "Blog", about: "Sobre", privacyPolicy: "Política de Privacidade", terms: "Termos e Condições", contact: "Contato" },
+    nav: { blog: "Blog", about: "Sobre", privacyPolicy: "Política de Privacidade", terms: "Termos e Condições", disclaimer: "Aviso legal", contact: "Contato" },
     footer: { openSketchpad: "Abrir o sketchpad", copyright: (y) => `© ${y} Sketchpad` },
     canvas: {
       downloadPng: "Baixar PNG (Ctrl+D)",
@@ -660,7 +661,7 @@ export const UI: UI = {
   },
   ko: {
     siteName: "Sketchpad",
-    nav: { blog: "블로그", about: "소개", privacyPolicy: "개인정보 처리방침", terms: "이용약관", contact: "문의하기" },
+    nav: { blog: "블로그", about: "소개", privacyPolicy: "개인정보 처리방침", terms: "이용약관", disclaimer: "면책 조항", contact: "문의하기" },
     footer: { openSketchpad: "스케치패드 열기", copyright: (y) => `© ${y} Sketchpad` },
     canvas: {
       downloadPng: "PNG 다운로드 (Ctrl+D)",
@@ -751,7 +752,7 @@ export const UI: UI = {
   },
   it: {
     siteName: "Sketchpad",
-    nav: { blog: "Blog", about: "Chi siamo", privacyPolicy: "Informativa sulla privacy", terms: "Termini e condizioni", contact: "Contatti" },
+    nav: { blog: "Blog", about: "Chi siamo", privacyPolicy: "Informativa sulla privacy", terms: "Termini e condizioni", disclaimer: "Dichiarazione di non responsabilità", contact: "Contatti" },
     footer: { openSketchpad: "Apri lo sketchpad", copyright: (y) => `© ${y} Sketchpad` },
     canvas: {
       downloadPng: "Scarica PNG (Ctrl+D)",
@@ -842,7 +843,7 @@ export const UI: UI = {
   },
   zh: {
     siteName: "Sketchpad",
-    nav: { blog: "博客", about: "关于", privacyPolicy: "隐私政策", terms: "条款和条件", contact: "联系我们" },
+    nav: { blog: "博客", about: "关于", privacyPolicy: "隐私政策", terms: "条款和条件", disclaimer: "免责声明", contact: "联系我们" },
     footer: { openSketchpad: "打开画板", copyright: (y) => `© ${y} Sketchpad` },
     canvas: {
       downloadPng: "下载 PNG (Ctrl+D)",
