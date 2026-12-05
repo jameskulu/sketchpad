@@ -22,7 +22,14 @@ export const indonesianUI: UIStrings = {
     statusHint: "Klik untuk menggambar · dua jari untuk zoom · Ctrl+gulir untuk zoom · klik dua kali pada teks untuk mengedit",
   },
   tools: { select: "Pilih", brush: "Kuas", pencil: "Pensil", rect: "Persegi panjang", ellipse: "Elips", triangle: "Segitiga", line: "Garis", arrow: "Panah", text: "Teks", eraser: "Penghapus" },
-  collab: {
+    cookieConsent: {
+    message: "Kami menggunakan cookie analitik dan iklan untuk meningkatkan Simple Sketchpad.",
+    privacyLink: "Kebijakan Privasi",
+    accept: "Terima",
+    decline: "Tolak",
+    ariaLabel: "Persetujuan cookie",
+  },
+collab: {
     collaborate: "Langsung",
     live: "Langsung",
     title: "Kolaborasi Langsung",
@@ -177,10 +184,13 @@ export const indonesianContent: PageContent = {
     ],
     cookiesHeading: "Cookie dan Iklan Pihak Ketiga (Google AdSense)",
     cookies: [
-      "Situs web ini menggunakan Google AdSense dan Google Analytics. Vendor pihak ketiga, termasuk Google, menggunakan cookie untuk menayangkan iklan berdasarkan kunjungan sebelumnya oleh pengguna ke situs web ini atau situs web lain di internet.",
-      "Penggunaan cookie periklanan oleh Google memungkinkan Google dan mitranya untuk menayangkan iklan kepada pengguna berdasarkan kunjungan mereka ke Simple Sketchpad dan/atau situs web lain di internet.",
-      "Pengguna dapat memilih untuk menonaktifkan iklan yang dipersonalisasi dengan mengunjungi Setelan Iklan Google (https://adssettings.google.com). Atau, Anda dapat memilih untuk menonaktifkan penggunaan cookie pihak ketiga untuk iklan yang dipersonalisasi dengan mengunjungi halaman Consumer Choice dari Digital Advertising Alliance di www.aboutads.info/choices atau Network Advertising Initiative Opt-Out Tool di optout.networkadvertising.org.",
-      "Anda juga dapat menonaktifkan cookie sepenuhnya melalui pengaturan browser Anda. Penyimpanan lokal (LocalStorage) yang digunakan untuk penyimpanan otomatis gambar bukanlah cookie dan tetap bersifat privat di perangkat lokal Anda.",
+      "Situs web ini menggunakan Google AdSense dan Google Analytics. Vendor pihak ketiga, termasuk Google, menggunakan cookie dan teknologi serupa untuk menayangkan iklan, mengukur performa, dan memahami cara situs digunakan berdasarkan kunjungan ke situs web ini atau situs web lain.",
+      "Cookie adalah file teks kecil yang disimpan di perangkat Anda oleh browser. Teknologi serupa mencakup penyimpanan lokal (local storage) yang tetap berada di browser Anda. Kami menggunakan jenis berikut:",
+      "Penyimpanan lokal esensial: Simple Sketchpad menyimpan gambar yang disimpan otomatis dan preferensi tema di localStorage browser Anda agar pekerjaan dan pengaturan Anda tetap ada di perangkat. Data ini tetap berada di perangkat Anda, bukan cookie pelacakan, dan tidak dikirim ke server kami.",
+      "Cookie analitik: Google Analytics menggunakan cookie untuk mengumpulkan informasi penggunaan agregat seperti halaman yang dikunjungi, perkiraan lokasi, jenis perangkat/browser, dan data interaksi. Kami menggunakan ini untuk memahami performa situs dan meningkatkan layanan.",
+      "Cookie iklan: Google AdSense dan mitranya menggunakan cookie untuk menayangkan, mengukur, dan (jika diizinkan) mempersonalisasi iklan berdasarkan kunjungan ke situs ini dan/atau situs lain di Internet.",
+      "Anda dapat mengelola atau menghapus cookie melalui pengaturan browser, dan memblokir cookie pihak ketiga. Anda dapat menonaktifkan iklan yang dipersonalisasi dengan mengunjungi Setelan Iklan Google (https://adssettings.google.com). Anda juga dapat menonaktifkan penggunaan cookie oleh beberapa vendor pihak ketiga untuk iklan yang dipersonalisasi di www.aboutads.info/choices (Digital Advertising Alliance) atau optout.networkadvertising.org (Network Advertising Initiative).",
+      "Jika Anda menonaktifkan cookie atau menghapus data situs, beberapa fitur mungkin terpengaruh dan gambar yang tersimpan secara lokal dapat dihapus dari perangkat Anda.",
     ],
     ccpaHeading: "Undang-Undang Privasi Konsumen California (CCPA / CPRA)",
     ccpa: [

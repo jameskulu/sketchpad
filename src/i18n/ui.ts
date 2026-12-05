@@ -67,6 +67,13 @@ export interface UIStrings {
     text: string;
     eraser: string;
   };
+  cookieConsent: {
+    message: string;
+    privacyLink: string;
+    accept: string;
+    decline: string;
+    ariaLabel: string;
+  };
   collab: CollabUIStrings;
 }
 
@@ -163,6 +170,13 @@ const en: UIStrings = {
     text: "Text",
     eraser: "Eraser",
   },
+  cookieConsent: {
+    message: "We use cookies for analytics and advertising to improve Simple Sketchpad.",
+    privacyLink: "Privacy Policy",
+    accept: "Accept",
+    decline: "Decline",
+    ariaLabel: "Cookie consent",
+  },
   collab: {
     collaborate: "Live",
     live: "Live",
@@ -258,6 +272,13 @@ export const UI: UI = {
       text: "Texto",
       eraser: "Borrador",
     },
+    cookieConsent: {
+      message: "Usamos cookies de análisis y publicidad para mejorar Simple Sketchpad.",
+      privacyLink: "Política de Privacidad",
+      accept: "Aceptar",
+      decline: "Rechazar",
+      ariaLabel: "Consentimiento de cookies",
+    },
     collab: {
       collaborate: "En vivo",
       live: "En vivo",
@@ -348,6 +369,13 @@ export const UI: UI = {
       arrow: "矢印",
       text: "テキスト",
       eraser: "消しゴム",
+    },
+    cookieConsent: {
+      message: "Simple Sketchpad の改善のため、分析および広告用の Cookie を使用します。",
+      privacyLink: "プライバシーポリシー",
+      accept: "同意する",
+      decline: "拒否する",
+      ariaLabel: "Cookie の同意",
     },
     collab: {
       collaborate: "ライブ",
@@ -440,6 +468,13 @@ export const UI: UI = {
       text: "Texte",
       eraser: "Gomme",
     },
+    cookieConsent: {
+      message: "Nous utilisons des cookies d'analyse et de publicité pour améliorer Simple Sketchpad.",
+      privacyLink: "Politique de confidentialité",
+      accept: "Accepter",
+      decline: "Refuser",
+      ariaLabel: "Consentement aux cookies",
+    },
     collab: {
       collaborate: "En direct",
       live: "En direct",
@@ -530,6 +565,13 @@ export const UI: UI = {
       arrow: "Pfeil",
       text: "Text",
       eraser: "Radierer",
+    },
+    cookieConsent: {
+      message: "Wir verwenden Cookies für Analysen und Werbung, um Simple Sketchpad zu verbessern.",
+      privacyLink: "Datenschutzerklärung",
+      accept: "Akzeptieren",
+      decline: "Ablehnen",
+      ariaLabel: "Cookie-Einwilligung",
     },
     collab: {
       collaborate: "Live",
@@ -622,6 +664,13 @@ export const UI: UI = {
       text: "Texto",
       eraser: "Borracha",
     },
+    cookieConsent: {
+      message: "Usamos cookies de análise e publicidade para melhorar o Simple Sketchpad.",
+      privacyLink: "Política de Privacidade",
+      accept: "Aceitar",
+      decline: "Recusar",
+      ariaLabel: "Consentimento de cookies",
+    },
     collab: {
       collaborate: "Ao vivo",
       live: "Ao vivo",
@@ -712,6 +761,13 @@ export const UI: UI = {
       arrow: "화살표",
       text: "텍스트",
       eraser: "지우개",
+    },
+    cookieConsent: {
+      message: "Simple Sketchpad를 개선하기 위해 분석 및 광고용 쿠키를 사용합니다.",
+      privacyLink: "개인정보 처리방침",
+      accept: "수락",
+      decline: "거부",
+      ariaLabel: "쿠키 동의",
     },
     collab: {
       collaborate: "라이브",
@@ -804,6 +860,13 @@ export const UI: UI = {
       text: "Testo",
       eraser: "Gomma",
     },
+    cookieConsent: {
+      message: "Utilizziamo cookie di analisi e pubblicità per migliorare Simple Sketchpad.",
+      privacyLink: "Informativa sulla Privacy",
+      accept: "Accetta",
+      decline: "Rifiuta",
+      ariaLabel: "Consenso ai cookie",
+    },
     collab: {
       collaborate: "Live",
       live: "Live",
@@ -894,6 +957,13 @@ export const UI: UI = {
       arrow: "箭头",
       text: "文字",
       eraser: "橡皮擦",
+    },
+    cookieConsent: {
+      message: "我们使用分析和广告 Cookie 来改进 Simple Sketchpad。",
+      privacyLink: "隐私政策",
+      accept: "接受",
+      decline: "拒绝",
+      ariaLabel: "Cookie 同意",
     },
     collab: {
       collaborate: "实时",
