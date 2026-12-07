@@ -97,63 +97,22 @@ const scripts = structuredData
 			<link rel="alternate" hreflang={a.code === DEFAULT_LOCALE ? "x-default" : a.lang} href={a.href} />
 		))}
 
-		<!-- Google Funding Choices (certified CMP) + Consent Mode v2 -->
+		<!-- Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-9BXK92CYK9" is:inline></script>
 		<script is:inline>
-			(function () {
-				var GA_ID = "G-9BXK92CYK9";
-				var ADS_CLIENT = "ca-pub-5235538627885729";
-				var FC_ID = "pub-5235538627885729";
-
-				window.dataLayer = window.dataLayer || [];
-				function gtag(){ dataLayer.push(arguments); }
-				window.gtag = window.gtag || gtag;
-
-				// Default to denied until the CMP provides a choice.
-				window.gtag("consent", "default", {
-					ad_storage: "denied",
-					ad_user_data: "denied",
-					ad_personalization: "denied",
-					ad_personalization_storage: "denied",
-					analytics_storage: "denied",
-					functionality_storage: "granted",
-					security_storage: "granted",
-					wait_for_update: 500
-				});
-				window.gtag("set", "ads_data_redaction", true);
-				window.gtag("set", "url_passthrough", true);
-
-				function loadScript(src, attrs) {
-					if (document.querySelector('script[src="' + src + '"]')) return;
-					var s = document.createElement("script");
-					s.async = true;
-					s.src = src;
-					if (attrs) { for (var k in attrs) s.setAttribute(k, attrs[k]); }
-					document.head.appendChild(s);
-				}
-
-				// Google Funding Choices (certified CMP) signal.
-				function signalGooglefcPresent() {
-					if (!window.frames["googlefcPresent"]) {
-						if (document.body) {
-							var iframe = document.createElement("iframe");
-							iframe.style.cssText = "width:0;height:0;border:none;z-index:-1000;left:-1000px;top:-1000px;display:none;position:absolute;";
-							iframe.name = "googlefcPresent";
-							document.body.appendChild(iframe);
-						} else {
-							setTimeout(signalGooglefcPresent, 0);
-						}
-					}
-				}
-				signalGooglefcPresent();
-				loadScript("https://fundingchoicesmessages.google.com/i/" + FC_ID + "?ers=1");
-
-				// Load Google tags (Consent Mode controls cookie/storage behavior).
-				loadScript("https://www.googletagmanager.com/gtag/js?id=" + GA_ID);
-				window.gtag("js", new Date());
-				window.gtag("config", GA_ID);
-				loadScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADS_CLIENT, { crossorigin: "anonymous" });
-			})();
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-9BXK92CYK9');
 		</script>
+
+		<!-- Google AdSense -->
+		<script
+			async
+			src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5235538627885729"
+			crossorigin="anonymous"
+			is:inline
+		></script>
 
 		<!-- Open Graph -->
 		<meta property="og:type" content={ogType} />
