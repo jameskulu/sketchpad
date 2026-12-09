@@ -4036,6 +4036,304 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "how-to-draw-a-timeline-online",
+    title: "How to Draw a Timeline Online: Scales, Spacing Math, and Layout Rules That Actually Work",
+    description:
+      "A complete guide to drawing a timeline online for free: choose the right scale, do the spacing math, lay out labels without collisions, encode planned versus completed events, and export a timeline people can read at a glance.",
+    excerpt:
+      "Timelines are assigned in history class, demanded in project reviews, and drawn badly almost everywhere. The difference between a clear one and a cluttered one is almost always arithmetic and layout, not artistic skill. Here is the full method.",
+    category: "Guides",
+    date: "2026-12-09",
+    readingTime: 18,
+    related: ["/graph-paper", "/whiteboard", "/drawing-board"],
+    relatedPosts: [
+      "how-to-draw-a-customer-journey-map-online",
+      "how-to-draw-a-flowchart-online",
+      "how-to-make-a-mind-map-online",
+    ],
+    keywords: [
+      "how to draw a timeline",
+      "how to make a timeline",
+      "timeline maker online free",
+      "free timeline template",
+      "history timeline project",
+      "project timeline maker",
+      "timeline diagram online",
+      "chronological timeline examples",
+      "how to make a timeline for school",
+      "timeline infographic",
+      "vertical timeline",
+      "gantt chart vs timeline",
+      "timeline scale",
+      "create a timeline in your browser",
+      "timeline drawing tool",
+    ],
+    sections: [
+      {
+        paragraphs: [
+          "Timelines are assigned more often than almost any other diagram: a history project on the Industrial Revolution, a launch plan for a product, a case chronology for a legal review, a family history, an incident postmortem, or a milestone page for a birthday. The format survives because it does one job better than any alternative: it puts events in order and makes the gaps between them visible.",
+          "The trouble is that most timeline tools force a choice between a rigid template and a heavy project suite. Templates decide the scale, spacing, and label placement for you, which is fine until your dates are uneven and your labels are long. Project suites bury a simple chronology under dependency logic, resource fields, and account walls. Neither helps when the actual task is to explain twenty years of history or twelve weeks of work on a single readable page.",
+          "A browser canvas avoids both problems. You draw the axis yourself, at the scale your story needs, and you can move a label without arguing with a layout engine. This guide is a complete working method: choosing a scale, doing the spacing math, placing labels without collisions, encoding planned versus completed events, and exporting something that stays legible on A4 or a phone screen. Every step works on the free [graph paper](/graph-paper/) canvas, where snap-to-grid keeps an axis even, and on the [whiteboard](/whiteboard/) when the timeline is more storytelling than measurement.",
+        ],
+      },
+      {
+        heading: "What a timeline is actually for",
+        paragraphs: [
+          "A timeline answers one question: what happened, in what order, and how far apart. Everything else on the page exists to support that reading. If a diagram does not need a shared axis with real or implied distance between marks, it is probably not a timeline.",
+          "The format is strongest when sequence is the argument. A product that shipped late looks different once the gap between design freeze and first release is drawn to scale. A history essay about cause and effect is easier to follow when a treaty, a famine, and a revolution sit on the same line. A hiring process becomes obviously slow the moment every interview round is a tick on one axis.",
+          "It is the wrong tool for several neighbouring problems. If the reader needs to know which step depends on which other step, draw a [flowchart](/blog/how-to-draw-a-flowchart-online/). If the reader needs to compare categories at a single moment, draw a bar chart or a straight table. If the reader needs to see how a person moves through stages of an experience, a [customer journey map](/blog/how-to-draw-a-customer-journey-map-online/) carries more emotional detail than a bare axis. And if the reader needs to see where things sit in a room, use a floor plan instead. A timeline earns its place only when time is the organising dimension.",
+          "One more distinction matters before drawing. A timeline can be proportional, where spacing matches elapsed time, or ordinal, where events are spaced evenly regardless of the real interval. Proportional timelines show duration honestly; ordinal timelines are easier to read when dates are lopsided or unknown. The only unforgivable choice is to mix them without saying so, which produces a diagram that quietly lies.",
+        ],
+      },
+      {
+        heading: "The working method at a glance",
+        paragraphs: [
+          "The sequence below is the order that produces the fewest corrections. Each step is covered in detail further down, so treat this as the map rather than the full explanation.",
+        ],
+        ordered: true,
+        list: [
+          "Decide the unit and the scale: what one grid square means, and whether distance is proportional to time.",
+          "Set up the canvas: orientation, margins, grid, line weights, and a reserved title block.",
+          "Draw the baseline and its ticks, with the axis labelled in real units.",
+          "Place events on the axis, then lay out labels so no two collide.",
+          "Encode meaning with shape, dash, and colour, and add tracks for parallel stories.",
+          "Review it like a stranger, then export a file that survives printing and chat compression.",
+        ],
+      },
+      {
+        heading: "Step 1: Choose the scale before you draw anything",
+        paragraphs: [
+          "Scale is the decision that determines whether the rest of the work is easy or miserable. Two questions settle it: what is the smallest unit you will actually label, and does the distance between events need to reflect real elapsed time?",
+          "For a school history timeline covering a century, years are the natural unit. For a product launch covering a quarter, weeks are natural, with days reserved for the final fortnight. For an incident review, hours or even minutes are appropriate. Pick the unit that makes the shortest meaningful gap visible, and do not go finer than you are willing to label. A day-level axis across two years creates a wall of ticks nobody can read.",
+          "Proportional spacing is usually the right default because it tells the truth about pace. Ten years of quiet followed by one frantic month is exactly the insight a reader needs, and equal spacing destroys it. The cost is that clustered events crowd together, so proportional timelines need either a wider canvas, grouped labels, or an axis break.",
+          "An axis break is a deliberate discontinuity, drawn as a zig-zag or a pair of slashes across the baseline, with both sides labelled. It lets you skip an empty decade without misleading anyone. Use it sparingly and never hide it. For extreme ranges, such as geological time or a century of company history with most activity in the last five years, a logarithmic scale compresses the long spans, but it changes the meaning of distance and must be labelled as logarithmic in the axis title. In most workplace diagrams, an axis break plus a short note is clearer than a log scale.",
+          "If your dates are ordinal rather than dated, for example a five-stage adoption plan with no fixed calendar, an evenly spaced axis is honest as long as you label the stages rather than inventing dates. Do not place month names on an ordinal axis just to make it look like a calendar.",
+        ],
+      },
+      {
+        heading: "The spacing math that keeps a timeline honest",
+        paragraphs: [
+          "The arithmetic is simple, which is exactly why it is worth doing before drawing. Uneven tick spacing is the single most common defect in hand-drawn timelines, and it is invisible to the author until someone else tries to read the page.",
+          "Start by counting the usable length of the axis in grid squares, not pixels. Subtract a margin at each end, then divide by the number of units you need to represent. The result is how many squares one unit occupies. If that number is awkward, change the unit rather than fighting the fraction.",
+        ],
+        ordered: true,
+        list: [
+          "Measure the axis in grid squares, for example 30 squares across a landscape page.",
+          "Reserve a margin at both ends, for example two squares each, leaving 26 usable squares.",
+          "Divide by the span: 130 years across 26 squares gives five years per square.",
+          "Choose a tick interval that lands on whole squares: every 25 years is five squares, every 10 years is two squares. Never place ticks at fractional positions.",
+          "Write the unit into the axis title, for example Year, Week commencing, or Hours after launch.",
+          "Check the widest label against the tick spacing. If a date label is wider than two tick gaps, reduce the tick density or shorten the format.",
+        ],
+      },
+      {
+        paragraphs: [
+          "When the numbers do not divide neatly, use the 1-2-5 rule: tick intervals of 1, 2, 5, 10, 20, 50, and so on read more naturally than intervals of 3, 4, or 7. A timeline ticking every 20 years is easier to scan than one ticking every 17. If you must round, round the tick interval and keep the scale exact, then place the final tick where the data ends rather than stretching the axis to a round number.",
+          "One subtle case: a timeline of business days should say so, because a proportional axis in business days is not the same shape as one in calendar days. The same applies to school terms, fiscal quarters, and sprints. Label the unit precisely and the reader will forgive almost any scale you choose.",
+        ],
+      },
+      {
+        heading: "Step 2: Set up a canvas that stays even",
+        paragraphs: [
+          "A few minutes of setup removes most of the correction work later. The goal is an axis that stays straight, ticks that stay perpendicular, and labels that have somewhere to go.",
+        ],
+        ordered: true,
+        list: [
+          "Choose orientation by the story. Landscape suits a horizontal axis with long labels; portrait suits a vertical timeline that reads like a list with dates in the margin.",
+          "Press F to go fullscreen so browser chrome stops competing with the drawing.",
+          "Turn the grid on and, on the [graph paper](/graph-paper/) canvas, keep snap-to-grid enabled so the baseline and ticks land on exact positions.",
+          "Reserve a title block at the top: a title, a one-line scope statement, and the axis unit. Do not discover at the end that there is no room for them.",
+          "Pick two line weights: a heavier one for the baseline and a thinner one for ticks and lead lines.",
+          "Choose at most three colours plus a neutral, and decide their meaning before you use them.",
+          "Set the text size so the smallest label is still readable at 100 percent zoom. Timelines fail when labels are shrunk to fit instead of the layout being given more room.",
+        ],
+      },
+      {
+        heading: "Step 3: Draw the baseline and its ticks",
+        paragraphs: [
+          "Draw the baseline as a single straight line, either with the line tool or by holding the drawing steady against the grid. A wobbling baseline makes every event look approximate, even when the dates are exact. Give it an arrowhead only if the story continues past the last event; an arrow on a closed period implies a future the diagram cannot support.",
+          "Ticks should be perpendicular to the baseline and identical in length for the same rank. Use two ranks at most: long ticks for labelled intervals, short ticks for subdivisions. Place labels consistently, centred beneath a horizontal axis or left-aligned beside a vertical one, and keep the same date format throughout. Mixing 1914, Nov 1918, and 11/11/1918 on one axis looks careless and slows reading.",
+          "Every axis needs a unit label, even when it feels obvious. Year, Month, Week, Day, or Hours after launch tells the reader how to interpret the spacing. If you use an axis break, draw it on the baseline, label both ends with their dates, and mention the skipped span in the subtitle. A break that is not labelled is a factual error, not a stylistic choice.",
+          "If a timeline is very long and mostly empty, resist the urge to fill the space with decoration. Whitespace in the middle of a chronology is information. Keep the axis honest and let the emptiness do its job.",
+        ],
+      },
+      {
+        heading: "Anatomy of a timeline that reads in five seconds",
+        paragraphs: [
+          "Readers scan a diagram in a fixed order: title, shape, axis, then labels. Build the page so each of those layers answers a question before the next one is needed.",
+        ],
+        list: [
+          "Title: what the timeline covers, in plain words, for example The 2026 platform migration or Atlantic trade routes, 1600 to 1800.",
+          "Subtitle: scope and units, for example Proportional scale, one square equals five years, or Planned versus shipped, January to December.",
+          "Axis: one clear baseline with labelled ticks and a unit in the axis title.",
+          "Markers: one marker per event, all the same size unless the size carries meaning.",
+          "Labels: short event names, six to ten words, with detail pushed into a numbered callout or a legend.",
+          "Durations: bars or brackets where the length matters, distinct from point events.",
+          "Tracks: horizontal bands when several people, teams, or themes run in parallel.",
+          "Legend: a compact key for every shape, dash, and colour that is not self-evident.",
+          "Source line: a small credit or note for dates that came from an external record.",
+        ],
+      },
+      {
+        heading: "Step 4: Place events without a label pile-up",
+        paragraphs: [
+          "Markers are easy; labels are the hard part. Place every event on its exact tick first, then solve the labels as a separate layout problem. Trying to do both at once is how timelines end up with text stacked in a corner.",
+          "Alternate labels above and below a horizontal axis, connected to their markers with short vertical lead lines. This roughly doubles the usable label space without changing the scale. Where two events share a date, give them one tick and fan the labels out to either side rather than inventing two nearby dates.",
+          "Keep label text to a name and a verb, not a sentence. Move explanation into a numbered callout below the diagram, where it can run to two lines without crowding the axis. Numbered markers plus a callout list is also the most practical way to handle a dense decade: the axis stays quiet and the detail stays available.",
+          "Rotate text only as a last resort, and never past 45 degrees. Vertical labels on a horizontal axis force readers to tilt their heads, and they are the first thing to become unreadable on a phone. In most cases it is better to shorten the label, stagger it, or split the timeline into two tiers than to rotate it.",
+          "Finally, curate. A timeline with thirty events is a database dump; a timeline with eight to twelve events is an argument. Choose the moments that change the direction of the story, group the rest into ranges or phases, and put the full list in an appendix or a separate document.",
+        ],
+      },
+      {
+        heading: "Step 5: Encode meaning with shape, not decoration",
+        paragraphs: [
+          "A timeline can carry more than order if you use a small, consistent visual vocabulary. The rule is redundancy: every meaning should be readable from at least two channels, usually shape plus label, so the diagram survives colour blindness, grayscale printing, and a bad projector.",
+        ],
+        list: [
+          "Point event: a small filled circle or diamond on the axis. Use one shape for all points unless there is a reason to differentiate.",
+          "Duration or phase: a horizontal bar spanning start to end, drawn on the same scale as the axis. This is how you show an overlap without drawing two separate timelines.",
+          "Milestone or gate: a larger marker, a flag, or a diamond, used sparingly so it still means something.",
+          "Completed versus planned: solid for what happened, dashed or dotted for what is scheduled. Say which is which in the legend.",
+          "Uncertainty: a dashed range, an open-ended bar, or a question mark beside the date. Never present an estimate as a fixed point.",
+          "Colour: keep it to three meanings at most, and pair each with a shape or a text label. Check contrast at roughly 4.5 to 1 for text and 3 to 1 for graphical shapes.",
+          "Icons and photos: optional, and only when they identify an event faster than a word would. A row of emoji stickers is decoration, not encoding.",
+        ],
+      },
+      {
+        paragraphs: [
+          "Test the encoding by squinting at the page or viewing it in grayscale. If the planned and completed work become indistinguishable, the colour is doing too much work. If the legend is longer than the diagram, the vocabulary is too complicated for the audience.",
+        ],
+      },
+      {
+        heading: "Step 6: Add tracks when several stories run in parallel",
+        paragraphs: [
+          "Many real timelines are not one sequence but several interleaved ones: legal, engineering, and marketing workstreams during a launch; political, economic, and cultural events in a history unit; symptoms, tests, and treatments in a medical case. Drawing them on one line produces a tangle. Tracks solve it.",
+          "Divide the page into horizontal bands, one per workstream, and repeat the same axis across all of them. Keep the band heights equal and the order stable, ideally the order a reader would expect: top to bottom, or left to right for a vertical layout. Give each band a short label in the margin, and use a single shared tick set so events stay comparable across rows.",
+          "Behind the tracks, you can add phase bands or era shading: broad background rectangles that mark periods such as Discovery, Construction, and Launch. Keep them pale and unlabelled inside the band, with the era name at the edge, so they recede behind the event markers. The moment a phase band competes visually with an event label, the hierarchy has flipped.",
+          "Callouts work the same way as on a single-row timeline: a small annotation with a leader line pointing at the exact marker. Use them for the one or two events that need explanation and leave the rest to the labels. If almost every event needs a callout, the timeline is trying to carry too much and should be split into two diagrams.",
+        ],
+      },
+      {
+        heading: "Three timeline types worth knowing by name",
+        paragraphs: [
+          "Most timelines are one of three shapes, and each has different conventions. Recognising which one you are drawing saves a lot of second-guessing.",
+        ],
+        list: [
+          "Chronological history timeline: proportional scale, era or period bands, few events, consistent BCE and CE labelling, and a source note for contested dates. The goal is narrative clarity, so labels carry interpretation while the axis carries sequence.",
+          "Project or roadmap timeline: calendar or sprint scale, milestones and gates, optional tracks for workstreams, and explicit solid versus dashed styling for actual versus planned. The goal is coordination, so dates and ownership matter more than story.",
+          "Personal or biographical timeline: often ordinal rather than proportional, with photos, quotes, or short annotations. Equal spacing is acceptable here because the point is significance, not elapsed time, but the subtitle should still say so.",
+          "Journey or experience timeline: stages rather than dates, with emotion or friction shown as a second layer. This is close enough to a [customer journey map](/blog/how-to-draw-a-customer-journey-map-online/) that you should decide which one the reader needs before starting.",
+        ],
+      },
+      {
+        heading: "Gantt chart, roadmap, or timeline: pick the right form",
+        paragraphs: [
+          "These three are constantly confused, and choosing wrongly creates work you will throw away. A timeline shows order and elapsed distance. A Gantt chart adds tasks with durations, dependencies, and resources, usually with a table down the left edge. A roadmap groups outcomes into time horizons, often quarters, and deliberately omits task-level detail.",
+          "Pick a timeline when the message is what happened and when. Pick a Gantt chart when the message is who is doing what, in which order, with which dependencies, and how much slack exists. Pick a roadmap when the message is which outcomes we intend to reach in which horizon, and you want to avoid promising specific dates. If you need to see dependency arrows, neither a timeline nor a roadmap will do; draw a [flowchart](/blog/how-to-draw-a-flowchart-online/) or a proper schedule.",
+          "You can draw a simple Gantt-style schedule on the same [graph paper](/graph-paper/) canvas: one row per task, bars spanning the axis, and milestones as diamonds. What you cannot do cheaply is automatic dependency logic, which is the point at which specialised software starts to earn its keep. For a one-off status page or a classroom explanation, a hand-drawn schedule is faster and clearer.",
+        ],
+      },
+      {
+        heading: "Review it like a stranger",
+        paragraphs: [
+          "Before exporting, read the diagram as if you had never seen the project. These six checks catch almost every readability problem.",
+        ],
+        ordered: true,
+        list: [
+          "Squint test: can you still see where the events cluster and where time is empty? If everything blurs into one density, the markers or labels are too heavy.",
+          "Grayscale test: switch the display to grayscale or print preview. Does every category survive without colour?",
+          "Finger trace: follow the axis from start to end. Does your finger ever have to double back, skip a tick, or guess a date?",
+          "Read aloud: say each label in order. Any label that needs a second sentence belongs in a callout.",
+          "Unit check: does every number on the axis share a unit, and is that unit printed on the axis?",
+          "Crop check: view the page at phone width. Are the first and last labels still fully visible, and is the title legible?",
+        ],
+      },
+      {
+        heading: "Export and share without losing the detail",
+        paragraphs: [
+          "A timeline usually leaves the canvas in three places: a document, a slide, or a chat thread. Export for the destination rather than exporting once and hoping.",
+          "Use SVG when the diagram will be printed, resized, or dropped into a document that needs crisp lines at any zoom. Use PNG at roughly twice the display size when the destination is a chat message, a slide, or a learning platform that compresses images. Check the exported file at 100 percent on a different screen before you send it, because thin ticks and pale grid lines are the first details to disappear.",
+          "Put the title, legend, and source line inside the artwork rather than in the surrounding document. A timeline pasted into a slide deck loses its caption and its units, and the reader is left guessing what one square means. A dated filename such as migration-timeline-2026-12-09.svg also saves the next person from wondering which version is current.",
+          "Finally, remember that the drawing lives in the browser on your device. Exporting is the backup. If you clear site data or switch machines, the canvas does not follow you, so export a copy whenever the timeline matters beyond the current session.",
+        ],
+      },
+      {
+        heading: "Ten mistakes that make timelines harder to read",
+        list: [
+          "Mixing units on one axis, such as years in one half and months in the other, without a visible break.",
+          "Spacing ticks by eye instead of by the grid, so equal-looking gaps represent unequal intervals.",
+          "Using equal spacing for dated events without saying the scale is ordinal.",
+          "Leaving the axis unit unlabelled and making the reader infer it from the first date.",
+          "Crowding thirty events onto one line instead of curating eight to twelve.",
+          "Rotating labels to vertical text instead of shortening them or adding a second tier.",
+          "Encoding status with colour alone, so the diagram fails in grayscale or for colour-blind readers.",
+          "Drawing estimation ranges as precise points and implying a certainty the data does not support.",
+          "Letting phase bands, icons, or background decoration compete with the event markers.",
+          "Shipping without a title, a unit, or a date, so the file makes no sense a month later.",
+        ],
+      },
+      {
+        heading: "A complete timeline in fifteen minutes",
+        paragraphs: [
+          "If you need a school project or a status page rather than a publication diagram, this compressed version of the method is enough. It skips the optional layers and keeps the structure that matters.",
+        ],
+        ordered: true,
+        list: [
+          "Write the span and the unit in one line, for example 1760 to 1840, years, one square equals four years.",
+          "Open the [graph paper](/graph-paper/) canvas in landscape, go fullscreen, and keep snap-to-grid on.",
+          "Draw the baseline across the middle of the page, leaving a two-square margin at each end.",
+          "Add ticks at your chosen interval, label them, and write the unit under the axis.",
+          "Place eight to twelve events on their exact ticks, alternating labels above and below.",
+          "Add one phase band behind the busiest period and a two-item legend: event and period.",
+          "Write a title and a one-line scope note in the top margin.",
+          "Do the squint and grayscale checks, then export PNG for the assignment and SVG for your own archive.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the best free tool for drawing a timeline?",
+        answer:
+          "A browser canvas with a visible grid is usually the fastest option, because you control the scale and can move labels freely. Simple Sketchpad runs entirely in the browser with no account, and the graph paper page adds snap-to-grid so ticks stay evenly spaced. Dedicated timeline makers are useful when you want a template and do not care about precise spacing.",
+      },
+      {
+        question: "Do timelines have to be drawn to scale?",
+        answer:
+          "No, but you must say which convention you used. A proportional timeline places marks according to elapsed time and is the honest choice when pace matters. An ordinal timeline spaces events evenly and is easier to read when dates are unknown or clustered. Mixing the two on one axis without labelling it makes the diagram misleading.",
+      },
+      {
+        question: "How many events should one timeline show?",
+        answer:
+          "Eight to twelve is a good working range for a single axis. Fewer than five rarely shows a pattern; more than about fifteen forces label collisions and pushes detail onto callouts. If you need more, group events into phases, split the timeline into two tiers, or move the full list into an appendix.",
+      },
+      {
+        question: "How do I show overlapping events on a timeline?",
+        answer:
+          "Draw durations as bars on the same scale as the axis instead of points, and put parallel workstreams on separate horizontal tracks that share one tick set. That keeps comparisons accurate across rows and makes overlaps visible without stacking labels on top of each other.",
+      },
+      {
+        question: "What is the difference between a timeline and a Gantt chart?",
+        answer:
+          "A timeline shows order and elapsed time between events. A Gantt chart adds tasks with durations, dependencies, resources, and slack, usually with a task table beside the bars. Use a timeline to tell the story of what happened and when; use a Gantt chart to plan who does what, in which order, and where the schedule is tight.",
+      },
+      {
+        question: "Can I make a timeline for a school history project?",
+        answer:
+          "Yes, and a grid canvas is ideal because the ticks stay even. Choose one unit, for example one square equals five years, place eight to twelve key events, alternate labels above and below the axis, add a title and a legend, and export a PNG for printing. Keep the text large enough to read from the back of a classroom.",
+      },
+      {
+        question: "How do I export a timeline for printing or slides?",
+        answer:
+          "Export SVG when the timeline will be printed or resized, because the lines stay sharp at any scale. Export PNG at about twice the display size for chat, slides, and learning platforms that compress images. Include the title, legend, and unit inside the exported artwork so the diagram still makes sense without its caption.",
+      },
+      {
+        question: "Is my timeline private?",
+        answer:
+          "Drawings are stored locally in your browser on your own device and are not uploaded to a server. That also means the timeline does not sync to other devices, so export a copy whenever you need a permanent or shareable version.",
+      },
+    ],
+  },
 ];
 
 export const BLOG_CATEGORIES = Array.from(new Set(BLOG_POSTS.map((post) => post.category)));
