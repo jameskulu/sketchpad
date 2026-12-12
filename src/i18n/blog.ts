@@ -31,6 +31,314 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "how-to-draw-a-gantt-chart-online",
+    title: "How to Draw a Gantt Chart Online: Task Bars, Dependencies, and Critical Path Math",
+    description:
+      "Learn how to draw a Gantt chart online for free: build the task table, choose a working-day scale, draw the four dependency types, calculate the critical path and float, and export a schedule a team can actually read.",
+    excerpt:
+      "Most Gantt charts fail for the same reason: they show every task but not the handful that decide the date. Here is how to draw one by hand — scale, dependencies, critical path, and slack included — without buying project software.",
+    category: "Guides",
+    date: "2026-12-12",
+    readingTime: 20,
+    related: ["/graph-paper", "/whiteboard", "/drawing-board"],
+    relatedPosts: [
+      "how-to-draw-a-timeline-online",
+      "how-to-draw-a-flowchart-online",
+      "sketchpad-for-planning-and-diagrams",
+    ],
+    keywords: [
+      "how to draw a gantt chart online",
+      "gantt chart maker online free",
+      "how to make a gantt chart",
+      "free gantt chart template",
+      "gantt chart tutorial",
+      "draw gantt chart without excel",
+      "gantt chart dependencies",
+      "critical path method example",
+      "how to calculate critical path",
+      "gantt chart vs timeline",
+      "project schedule chart online",
+      "gantt chart for small projects",
+      "gantt chart with milestones",
+      "online gantt chart no sign up",
+      "gantt chart working days",
+    ],
+    sections: [
+      {
+        paragraphs: [
+          "A Gantt chart is the most requested drawing in project work and one of the least understood. It looks simple — a list of tasks on the left, bars on the right — yet the version most teams produce answers almost nothing. It shows forty rows of activity, every bar the same colour, no clear owner, and no indication of which delay would actually move the deadline. The chart gets presented once, nobody updates it, and the team goes back to arguing about dates in chat.",
+          "The problem is rarely the drawing tool. It is that the chart was built as a list of work rather than as an argument about time. A useful Gantt chart makes one claim: given these tasks, these durations, and these dependencies, the project finishes on this date. Everything on the page should support that claim or be removed.",
+          "This guide is a complete working method for building that chart by hand in a browser. You will choose a time scale that does not lie, build a task table worth drawing, wire up dependencies, find the critical path and each task's slack, and lay out the result so a status meeting can read it in thirty seconds. Every step works on the free [graph paper](/graph-paper/) canvas, where snap-to-grid keeps rows and dates aligned, and on the [whiteboard](/whiteboard/) when the schedule is more negotiation than measurement. No account, no subscription, no project suite.",
+        ],
+      },
+      {
+        heading: "What a Gantt chart is for, and when it is the wrong drawing",
+        paragraphs: [
+          "A Gantt chart places work against a calendar. Each row is a task, each bar spans that task's start and end date, and the length of the bar is its duration. Dependencies show which tasks must wait for others, milestones mark dates that matter, and a progress fill shows how much of each bar is actually done. Read together, those layers answer four questions: what work exists, when it happens, what it is waiting on, and whether the finish date is still reachable.",
+          "That makes it the right drawing when the schedule is the message. A website migration that must land before a contract renewal, a grant application with three institutional sign-offs, a product launch with a press embargo, a construction fit-out with trades arriving in sequence — all of these have handoffs and a single date that matters. A Gantt chart is how you show that the date is realistic, or exactly which task is making it unrealistic.",
+          "It is the wrong drawing in several common situations, and using it anyway wastes the reader's attention. A kanban board is better for a steady stream of similar work where throughput matters more than a finish date. A [timeline](/blog/how-to-draw-a-timeline-online/) is better when the story is what already happened and how far apart events were. A [flowchart](/blog/how-to-draw-a-flowchart-online/) is better when the question is which step comes next and what happens when something fails. A roadmap is better when you want to commit to outcomes and horizons without promising task-level dates.",
+        ],
+        list: [
+          "Use a Gantt chart when the finish date is a promise and the work has real dependencies.",
+          "Use a kanban board when work arrives continuously and the goal is flow, not a launch date.",
+          "Use a timeline when sequence and elapsed time are the story, without task ownership.",
+          "Use a flowchart when the reader needs to follow one path, not compare many durations.",
+          "Use a roadmap when you need to show direction across quarters without inventing dates.",
+          "Use a resource histogram when the real constraint is people, not time.",
+        ],
+      },
+      {
+        heading: "Anatomy of a Gantt chart that survives a status meeting",
+        paragraphs: [
+          "Before drawing, decide which layers your chart actually needs. Every layer adds reading cost, so include one only if a reader will ask for it. This is the full vocabulary, ordered from essential to optional:",
+        ],
+        list: [
+          "Task table: one row per deliverable, with a short verb-noun name such as Draft copy or Migrate content. Ten to twenty-five rows fit on one page; more than that needs grouping.",
+          "Time axis: dates along the top, with a unit that matches the work. Weeks for a project of a few months, days for a short sprint, months for a programme.",
+          "Bars: one per task, positioned on the axis, with length equal to duration. Bar thickness should be consistent everywhere.",
+          "Dependencies: thin arrows between bars showing which task must finish or start before another can begin. Draw only the ones that matter; a chart where every bar is joined to three others is unreadable.",
+          "Milestones: a diamond with no duration, used for a date that must hold, such as Contract signed or Site live. If everything is a milestone, nothing is.",
+          "Progress fill: a darker portion inside each bar showing completed work as of a stated date. Without a date, the fill is meaningless.",
+          "Today line: a single vertical line marking the status date, so the reader can see how much of each bar should be complete by now.",
+          "Owners: initials or a name in a narrow column. This is the field that turns a drawing into accountability.",
+          "Phase or summary bars: a thicker bar grouping related tasks, used when the table is grouped into design, build, test, and launch.",
+          "Baseline ghost bars: a pale outline of the original plan behind the current bars, so slippage is visible instead of remembered.",
+        ],
+      },
+      {
+        heading: "Step 1: Choose a time unit and build an axis that stays honest",
+        paragraphs: [
+          "The axis is where most hand-drawn Gantt charts quietly mislead. Two decisions fix that: what one column represents, and whether you are counting calendar days or working days.",
+          "Working days are the right default for knowledge work, because nobody is reviewing copy on a Sunday. The catch is that a schedule in working days does not line up with a wall calendar. A task starting on Friday and lasting three working days ends on Tuesday, not Sunday. If you draw weekends as columns, either shade them as non-working and place bars only across the white columns, or draw a working-day axis and label it clearly as such. The second option is faster and less error-prone, but the reader must be told that each column is a working day, not a calendar day.",
+          "The arithmetic is worth doing once at the start. Count the usable columns, subtract margins, and assign a fixed number of workdays to each column. If 18 working days need to fit across 18 columns, each column is one day. If the same 18 days must share 10 columns for a smaller page, each column is two days and tasks of odd length will need half-column precision. Avoid that by choosing a unit where the smallest task duration is a whole column.",
+          "Use the 1-2-5 rule for headers: columns of 1, 2, 5, 10, or 20 days read naturally, while 3, 7, or 11 force the reader to do arithmetic. Put a two-tier header on top — months on the first row, dates or week numbers on the second — so the chart remains readable without a legend.",
+        ],
+        ordered: true,
+        list: [
+          "Write down the project start date and the number of working days you need to show.",
+          "Choose the column unit: one day for short projects, one week for anything over two months, one month for a programme.",
+          "Count usable columns across the page, leaving a margin at both ends.",
+          "Divide the total duration by the number of columns and round to a unit that divides evenly.",
+          "Write the unit into the axis title, for example Working days from 5 January.",
+          "Draw the axis line and a tick for every column, then add month or week labels above it.",
+          "Shade any non-working periods if you chose a calendar axis instead of a working-day axis.",
+        ],
+      },
+      {
+        heading: "Step 2: Build the task table before you draw a single bar",
+        paragraphs: [
+          "The left-hand table is the part people skip, and it is the part that decides whether the chart is useful. A task list pulled from a project tracker is usually too granular: forty tickets, each a few hours long, produce a chart nobody can read and a critical path buried in noise. A task list pulled from memory is usually too coarse: three phases, no owners, no way to tell what is actually late.",
+          "Aim for deliverables, not activities. 'Build templates' is a deliverable that can be finished and reviewed. 'Work on templates' is not. A working range is ten to twenty-five rows for a single-team project; if you have more, group related work into a phase and draw the detail on a second page.",
+          "Give every row three things: a name, a duration, and an owner. The name should start with a verb and fit on one line. The duration should be in the same unit as the axis. The owner should be a person or a team, because a bar with no owner is a bar that slips without anyone noticing.",
+          "For uncertain durations, replace a single number with a three-point estimate. Ask for the optimistic, most likely, and pessimistic durations, then calculate (O + 4M + P) / 6. A task that might take 2, 4, or 12 days has an expected duration of 5 days — and the spread tells you it deserves a buffer, not false precision. Round to a whole column and note the estimate basis in a comment or a footnote.",
+        ],
+        ordered: true,
+        list: [
+          "List the deliverables, not the meetings, tickets, or individual edits.",
+          "Group them into three to six phases if the list exceeds about fifteen rows.",
+          "Rewrite each name as a verb plus an object, in ten words or fewer.",
+          "Assign a duration in axis units, using a three-point estimate where the range is wide.",
+          "Assign one owner per row, even if that owner is a team rather than a person.",
+          "Mark the rows that produce a date someone outside the team cares about.",
+          "Delete any row that no reader would ask about during the status meeting.",
+        ],
+      },
+      {
+        heading: "The four dependency types, and how to draw each one",
+        paragraphs: [
+          "Dependencies are what separate a Gantt chart from a bar chart with dates. They encode the order the work must follow, and they are the reason a delay on one row can move the whole project. Formal scheduling defines four types, though most projects use only the first.",
+        ],
+        list: [
+          "Finish-to-Start (FS): the successor cannot begin until the predecessor finishes. This is the normal case: you cannot migrate content until both the templates and the copy exist. Draw an arrow from the right end of the predecessor bar to the left end of the successor bar.",
+          "Start-to-Start (SS): the successor can begin once the predecessor has started, often with a lag. For example, QA can begin one week after development starts, not after it finishes. Draw the arrow from the left end of the predecessor to the left end of the successor and write the lag on the line.",
+          "Finish-to-Finish (FF): the successor cannot finish until the predecessor finishes. A launch announcement cannot go out before the final approval, even if the announcement is written much earlier. Draw the arrow from the right end of the predecessor to the right end of the successor.",
+          "Start-to-Finish (SF): the successor cannot finish until the predecessor starts. This is rare, mostly used for shift handovers and replacement work. Draw it only if a reader would otherwise assume the wrong order.",
+        ],
+      },
+      {
+        paragraphs: [
+          "Two drafting habits keep dependency lines from turning the chart into spaghetti. First, draw arrows orthogonally: one horizontal segment leaving the predecessor, one vertical segment, one horizontal segment arriving at the successor. Diagonal arrows across several rows are hard to trace. Second, route dependency lines through the gaps between rows rather than across bar labels, and keep arrowheads small and consistent.",
+          "Lags and leads belong on the arrow, not in a separate legend: '+3d' for a three-day wait, '-2d' for an overlap where work starts early. If a chart needs more than a handful of lags, the schedule may be over-constrained, or the tasks may be at the wrong level of detail.",
+        ],
+      },
+      {
+        heading: "How to find the critical path on paper",
+        paragraphs: [
+          "The critical path is the longest chain of dependent tasks from start to finish. Tasks on that chain have zero slack: if any of them slips by a day, the project finishes a day later. Tasks off the chain have float, which is the number of days they can slip without moving the end date. Finding the path turns a drawing into a decision tool, because it tells you where to spend your attention when two things are late at once.",
+          "You can calculate it with a pencil in two passes over the same table. The forward pass finds the earliest each task can start and finish. The backward pass finds the latest each task can start and finish without delaying the project. The difference between the two is the float.",
+          "Here is a worked example for a small website launch, using working days and finish-to-start dependencies. The tasks are: A Content audit (3 days), B Homepage design (4, after A), C Build templates (5, after B), D Write copy (4, after A), E Migrate content (3, after C and D), F QA and redirects (2, after E), and G Launch (1, after F).",
+        ],
+        ordered: true,
+        list: [
+          "Forward pass, start at zero: A runs from day 0 to day 3.",
+          "B starts when A ends, so B runs from 3 to 7. C runs from 7 to 12.",
+          "D also starts when A ends, so D runs from 3 to 7.",
+          "E waits for both C and D. The later finish is day 12, so E runs from 12 to 15. Taking the maximum here is the whole trick.",
+          "F runs from 15 to 17, and G runs from 17 to 18. The project duration is 18 working days.",
+          "Backward pass, start at the end: G must finish by 18, so it starts no later than 17.",
+          "F must finish by 17 and start by 15. E must finish by 15 and start by 12. C must finish by 12 and start by 7.",
+          "D must finish by 12 to feed E, so it starts no later than 8. B must finish by 7 and start by 3. A must finish by the earlier of B's and D's start, which is day 3, so A starts at 0.",
+          "Subtract earliest start from latest start to get float: A, B, C, E, F, and G all have zero float. D has 5 days of float, because it could start as late as day 8 instead of day 3.",
+        ],
+      },
+      {
+        paragraphs: [
+          "The result is a critical path of A, B, C, E, F, and G, totalling 18 working days. Copy-writing can slip by up to five days without moving the launch, but a one-day slip in template build moves everything. That single sentence is usually the most valuable output of the whole exercise, and it is invisible in a chart that draws every bar the same colour.",
+          "Draw the critical path by outlining those bars in a heavier stroke or a single accent colour, and say what the colour means in the legend. Do not colour every bar by phase and also by urgency; the reader will not know which encoding to trust. One accent, one meaning.",
+          "A caution about the maths: the critical path assumes the durations are right and the dependencies are complete. Both assumptions are usually a little wrong. Use the calculation to find the chain that deserves scrutiny, not to promise a date with false confidence.",
+        ],
+      },
+      {
+        heading: "Step 3: Draw the bars, milestones, and progress",
+        paragraphs: [
+          "With the table and the maths done, the drawing is mechanical. Work on [graph paper](/graph-paper/) with snap-to-grid enabled so bars begin and end on exact columns, and keep the row heights identical.",
+        ],
+        ordered: true,
+        list: [
+          "Press F for fullscreen and set the grid spacing so one column equals one time unit. Write the unit above the axis.",
+          "Draw the header band first: task table headings on the left, month and week labels on the right. Add a thin rule beneath it.",
+          "Draw one horizontal guide line per row at even spacing. Do not draw boxes around every cell; they add noise without information.",
+          "Place each bar as a rectangle starting at its earliest start and ending at its earliest finish. Use one fill colour and a thin, darker outline.",
+          "Add milestone diamonds at the end of the row they belong to, and label the date beside them rather than inside them.",
+          "Draw dependency arrows with the arrow tool, keeping every segment horizontal or vertical and every arrowhead the same size.",
+          "Add a progress fill inside each bar up to the status date, using a darker shade of the same colour. Put the status date in the legend.",
+          "Draw the today line as a single vertical line across all rows, and label it with the date. This is the line readers look for first.",
+          "Outline the critical path in one accent colour, then add a compact legend explaining bar, milestone, dependency, progress, and critical path.",
+          "Add a title with the project name, the finish date, and the status date, then export a PNG for sharing or an SVG for printing large.",
+        ],
+      },
+      {
+        heading: "Step 4: Show uncertainty without pretending it does not exist",
+        paragraphs: [
+          "A single finish date with no range implies a certainty that schedules rarely have. The honest move is to make uncertainty visible in a way the reader can interpret at a glance.",
+          "Use dashed bars for estimated work and solid bars for committed work, and say so in the legend. Use an open-ended bracket for a task whose end date depends on an external party, such as a vendor or a regulator. Put a short confidence note in the subtitle: '18 working days, plus 3 days buffer, assuming copy is approved in one round.' That one sentence does more for trust than a hundred precise-looking bars.",
+          "Buffers are easiest to defend when they sit at the end of the chain they protect. A project-level buffer of three days after QA is visible and easy to explain. Padding every task by twenty percent hides the same time in dozens of places, and nobody can tell whether the plan is cautious or padded. Where a single risky task dominates, a task-level buffer is fine, but label it explicitly as buffer rather than duration.",
+          "For external dates — a launch embargo, a conference, a contract expiry — draw the date as a fixed vertical line, not a milestone bar. A fixed line cannot move, which is exactly the point. Tasks that finish after it are visibly in trouble, and the conversation moves immediately to which one to compress.",
+        ],
+      },
+      {
+        heading: "Layout rules that do most of the work",
+        paragraphs: [
+          "Gantt charts fail visually more often than they fail mathematically. These rules prevent the common readability problems without requiring design skill.",
+        ],
+        list: [
+          "Keep row height consistent. Uneven rows make bars look like they have different durations.",
+          "Make bar thickness roughly half the row height, so there is whitespace above and below every bar.",
+          "Left-align task names and keep them on one line. Wrap only when the alternative is an unreadable abbreviation.",
+          "Reserve the leftmost column for the owner and the second for the task; the eye scans names before dates.",
+          "Use one strong colour for bars, one accent for the critical path, and a neutral for milestones. Three values are enough.",
+          "Avoid gradients, shadows, 3D effects, and texture. They reduce contrast and make bars harder to compare.",
+          "Set date labels horizontally. Rotated labels are the first thing to become unreadable on a phone.",
+          "Keep the legend inside the artwork, not in the surrounding document, so the chart still explains itself after export.",
+          "Leave a margin around the drawing; exported files crop close to the artwork and edge-touching bars look accidental.",
+          "Show at most twenty-five rows per page. Split larger plans into phases rather than shrinking the type.",
+        ],
+      },
+      {
+        heading: "Updating the chart every week without redrawing it",
+        paragraphs: [
+          "A Gantt chart earns its keep only if it changes. A plan that is drawn once and never touched is a historical document pretending to be a forecast. The weekly update should take ten minutes and touch as little of the drawing as possible.",
+          "Start from a copy of last week's chart, never from a blank page. Move the today line to the new status date, extend or shorten the progress fill on each bar to reflect actual completion, and leave the bars themselves alone. The bars represent the plan; changing them silently destroys the comparison between what you said and what happened.",
+          "When a bar must move, show it. Redraw the bar in its new position and leave a pale ghost outline where it used to be, or add a short note on the row: 'slipped 2 days, awaiting design review'. If the end date moves, re-run the critical path rather than assuming the same chain is still critical. A task that had five days of float last week may have none this week.",
+          "Keep a small change log beside the chart: date, what moved, why, and who decided. In three weeks that log explains more about the project than the drawing does. It also makes re-baselining a deliberate act instead of an accident, which is the difference between an evolving plan and a schedule that quietly rewrites history.",
+        ],
+        list: [
+          "Duplicate last week's file and rename it with the new status date.",
+          "Move the today line and update progress fills from actual completion.",
+          "Leave planned bars in place; add ghost outlines for anything that moved.",
+          "Re-check the critical path whenever a duration or dependency changes.",
+          "Record slips and decisions in a dated change log beside the chart.",
+          "Export a PNG for the status update and keep the SVG as the editable master.",
+        ],
+      },
+      {
+        heading: "Ten mistakes that make Gantt charts useless",
+        list: [
+          "Listing activities instead of deliverables, producing forty rows nobody can act on.",
+          "Drawing bars by eye so that equal-looking lengths represent unequal durations.",
+          "Mixing calendar days and working days on one axis without labelling the difference.",
+          "Connecting every task to every other task, so the dependency layer becomes a maze.",
+          "Colouring bars by phase, then also by owner and urgency, until colour means nothing.",
+          "Omitting owners, which turns a plan into a wish.",
+          "Showing progress without a status date, which makes the fill impossible to interpret.",
+          "Hiding uncertainty behind precise dates and no buffer.",
+          "Never updating the chart, so it describes a plan that no longer exists.",
+          "Exporting without a title, a unit, or a status date, so the file is unreadable a month later.",
+        ],
+      },
+      {
+        heading: "A complete Gantt chart in twenty minutes",
+        paragraphs: [
+          "If you need a working schedule for a small project rather than a publication-grade plan, this compressed version keeps the structure and drops the extras. The example is a website launch, but the steps are the same for an event, a report, or a fit-out.",
+        ],
+        ordered: true,
+        list: [
+          "Write the finish date and what must be true on that date. If there is no fixed date, invent the earliest realistic one and label it as a target.",
+          "List ten to fifteen deliverables and put them in rough order. Group them into phases if the list is long.",
+          "Assign each one a duration in working days and an owner. Use a range where you are unsure.",
+          "Mark the finish-to-start dependencies that actually constrain the order. Ignore the rest.",
+          "Run the forward pass to get the duration, then the backward pass to find float. Circle the zero-float chain.",
+          "Open [graph paper](/graph-paper/), go fullscreen, enable snap-to-grid, and draw the axis with one column per working day.",
+          "Draw the task table and the row guides, then place every bar on its earliest start and finish.",
+          "Add milestone diamonds, dependency arrows, a today line, and one accent outline for the critical path.",
+          "Add a three-day buffer at the end of the chain, plus a subtitle stating the assumption behind the estimate.",
+          "Do a squint test and a grayscale test, then export PNG for the meeting and SVG for your archive.",
+        ],
+      },
+      {
+        heading: "When a dedicated project tool is the better choice",
+        paragraphs: [
+          "Drawing a Gantt chart by hand is the fastest way to understand a schedule and the best way to explain one. It is not the best way to run a large, changing programme, and pretending otherwise wastes everyone's time.",
+          "Move to dedicated software when the plan has hundreds of tasks, when resources are shared across projects and need leveling, when you need automatic recalculation every time a duration changes, or when the organisation requires baselines, earned value, and audit trails. Those tools are genuinely better at bookkeeping and at absorbing constant change.",
+          "Stay with a hand-drawn chart when the value is shared understanding: a kickoff, a grant application, a classroom exercise, a one-off launch, a plan you need to explain in a meeting rather than administer. The drawing is also a useful check on the software. If the auto-generated chart cannot be summarised on one readable page, the plan is probably too complicated to defend.",
+          "And because Simple Sketchpad runs entirely in your browser, the schedule never leaves your device. That matters when the chart contains client names, contract dates, hiring plans, or anything else you would rather not upload to a project SaaS. The trade-off is that the file lives locally, so export a copy whenever the plan matters beyond the current session.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is a Gantt chart in simple terms?",
+        answer:
+          "A Gantt chart is a bar chart of work over time. Each row is a task, each bar spans that task's start and end date, and arrows between bars show which tasks must wait for others. Milestones mark fixed dates and a progress fill shows how much of each task is done.",
+      },
+      {
+        question: "How do I make a Gantt chart online for free?",
+        answer:
+          "Open Simple Sketchpad's graph paper page, turn on snap-to-grid, and draw a task table on the left with one row per deliverable. Use one column per day or week, draw a bar for each task at its start and finish dates, then add dependency arrows, milestones, and a today line. Export a PNG to share it or an SVG to print it large. No account is needed.",
+      },
+      {
+        question: "What is the difference between a Gantt chart and a timeline?",
+        answer:
+          "A timeline shows what happened, in what order, and how far apart events were. A Gantt chart adds task durations, owners, dependencies, and slack, so it can forecast a finish date. Use a timeline to tell a story and a Gantt chart to defend a schedule.",
+      },
+      {
+        question: "How do I calculate the critical path?",
+        answer:
+          "Do a forward pass to find the earliest start and finish of every task, taking the latest predecessor finish wherever a task has several dependencies. Then do a backward pass from the project end date to find the latest each task can start and finish. Tasks where earliest and latest dates match have zero float and form the critical path.",
+      },
+      {
+        question: "Should a Gantt chart use working days or calendar days?",
+        answer:
+          "Working days are the better default for office and software projects, because weekends and holidays are not productive time. The important rule is to label the axis clearly. If you use a calendar axis, shade non-working days and place bars only across working columns rather than stretching them over weekends.",
+      },
+      {
+        question: "What are the four types of task dependencies?",
+        answer:
+          "Finish-to-Start means the next task waits for the previous one to finish. Start-to-Start means it can begin once the previous task begins, often after a lag. Finish-to-Finish means it cannot finish until the previous task finishes. Start-to-Finish means it cannot finish until the previous task starts, and is rare outside shift handovers.",
+      },
+      {
+        question: "How many tasks should one Gantt chart show?",
+        answer:
+          "Roughly ten to twenty-five deliverables fit on one readable page. If the plan needs more, group the work into phases and draw a summary chart, then keep detailed schedules on separate pages. Shrinking the text to fit everything is what makes Gantt charts unreadable.",
+      },
+      {
+        question: "Is my project schedule private on Simple Sketchpad?",
+        answer:
+          "Yes. Simple Sketchpad runs entirely in your browser and stores drawings locally on your device, so task names, owners, dates, and contract details are never uploaded to a server. Export a copy whenever you need a backup or a shareable version.",
+      },
+    ],
+  },
+  {
     slug: "how-to-draw-a-circuit-diagram-online",
     title: "How to Draw a Circuit Diagram Online: Electrical Schematics, Component Symbols, and Logic Gates Guide",
     description:
@@ -4230,7 +4538,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Gantt chart, roadmap, or timeline: pick the right form",
         paragraphs: [
           "These three are constantly confused, and choosing wrongly creates work you will throw away. A timeline shows order and elapsed distance. A Gantt chart adds tasks with durations, dependencies, and resources, usually with a table down the left edge. A roadmap groups outcomes into time horizons, often quarters, and deliberately omits task-level detail.",
-          "Pick a timeline when the message is what happened and when. Pick a Gantt chart when the message is who is doing what, in which order, with which dependencies, and how much slack exists. Pick a roadmap when the message is which outcomes we intend to reach in which horizon, and you want to avoid promising specific dates. If you need to see dependency arrows, neither a timeline nor a roadmap will do; draw a [flowchart](/blog/how-to-draw-a-flowchart-online/) or a proper schedule.",
+          "Pick a timeline when the message is what happened and when. Pick a [Gantt chart](/blog/how-to-draw-a-gantt-chart-online/) when the message is who is doing what, in which order, with which dependencies, and how much slack exists. Pick a roadmap when the message is which outcomes we intend to reach in which horizon, and you want to avoid promising specific dates. If you need to see dependency arrows, neither a timeline nor a roadmap will do; draw a [flowchart](/blog/how-to-draw-a-flowchart-online/) or a proper schedule.",
           "You can draw a simple Gantt-style schedule on the same [graph paper](/graph-paper/) canvas: one row per task, bars spanning the axis, and milestones as diamonds. What you cannot do cheaply is automatic dependency logic, which is the point at which specialised software starts to earn its keep. For a one-off status page or a classroom explanation, a hand-drawn schedule is faster and clearer.",
         ],
       },
