@@ -129,7 +129,7 @@ const contactHref = deriveLocaleHref(locale, "/contact");
   locale={locale}
   route={route}
 >
-  <div id="app" class="flex h-dvh flex-col" data-lang={locale} data-mode={mode}>
+  <div id="app" class="flex h-dvh flex-col" data-lang={locale} data-mode={mode} data-page={mode === "board" ? "drawing_board" : mode === "whiteboard" ? "whiteboard" : "graph_paper"}>
     <!-- Top bar -->
     <ToolHeader locale={locale} route={route}><Fragment slot="actions">
           <button
@@ -441,6 +441,7 @@ const contactHref = deriveLocaleHref(locale, "/contact");
   import { initCollabUI } from "../lib/collab-ui";
   import { initThemeToggle } from "../lib/color-theme";
   import type { Locale } from "../i18n/locales";
+  import { track } from "../lib/analytics";
 
   const rootEl = document.querySelector<HTMLElement>('[id="app"]');
   const stage = document.getElementById("stage");
@@ -519,10 +520,12 @@ const contactHref = deriveLocaleHref(locale, "/contact");
   };
   const cfg = defaults[mode];
 
+  const pageName = mode === "board" ? "drawing_board" : mode === "whiteboard" ? "whiteboard" : "graph_paper";
   const pad = new Sketchpad({
     stage,
     canvas,
     darkMode: document.documentElement.classList.contains("dark"),
+    page: pageName,
     ui: {
       toolButtons,
       undoBtn: q<HTMLButtonElement>("undo-btn"),
@@ -600,14 +603,21 @@ const contactHref = deriveLocaleHref(locale, "/contact");
       });
     };
 
-    sizeEl.addEventListener("change", updateGrid);
-    styleEl.addEventListener("change", updateGrid);
+    sizeEl.addEventListener("change", () => {
+      updateGrid();
+      track("tool_setting_changed", { setting: "grid_spacing", value: Number(sizeEl.value), page: pageName });
+    });
+    styleEl.addEventListener("change", () => {
+      updateGrid();
+      track("tool_setting_changed", { setting: "grid_style", value: styleEl.value, page: pageName });
+    });
     snapBtn.addEventListener("click", () => {
       const on = snapBtn.getAttribute("aria-pressed") === "true";
       snapBtn.setAttribute("aria-pressed", String(!on));
       const span = snapBtn.querySelector("span:last-of-type");
       if (span) span.textContent = on ? ui.canvas.fillOff : ui.canvas.fillOn;
       updateGrid();
+      track("tool_setting_changed", { setting: "grid_snap", value: !on, page: pageName });
     });
 
     const syncFromEngine = () => {

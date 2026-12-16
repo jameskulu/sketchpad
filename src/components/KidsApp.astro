@@ -68,7 +68,7 @@ const faqData = {
   locale={locale}
   route={route}
 >
-  <div id="app" class="flex h-dvh flex-col" data-lang={locale}>
+  <div id="app" class="flex h-dvh flex-col" data-lang={locale} data-page="kids_drawing">
     <!-- Top bar -->
     <ToolHeader locale={locale} route="/kids-drawing" />
 
@@ -418,6 +418,7 @@ const faqData = {
   import type { Locale } from "../i18n/locales";
   import { initThemeToggle } from "../lib/color-theme";
   import { initCollabUI } from "../lib/collab-ui";
+  import { track } from "../lib/analytics";
 
   const rootEl = document.querySelector<HTMLElement>('[id="app"]');
   const canvas = document.getElementById("sketchpad-canvas");
@@ -481,6 +482,7 @@ const faqData = {
     stage,
     canvas,
     darkMode: document.documentElement.classList.contains("dark"),
+    page: "kids_drawing",
     ui: {
       toolButtons,
       undoBtn: q<HTMLButtonElement>("undo-btn"),
@@ -579,6 +581,7 @@ const faqData = {
         stampButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
         btn.setAttribute("aria-pressed", "true");
         updateActiveSizePreset();
+        track("kids_stamp_used", { page: "kids_drawing", stamp: char });
       });
     });
   }

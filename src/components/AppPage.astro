@@ -80,7 +80,7 @@ const contactHref = deriveLocaleHref(locale, "/contact");
   locale={locale}
   route="/"
 >
-  <div id="app" class="flex h-dvh flex-col" data-lang={locale}>
+  <div id="app" class="flex h-dvh flex-col" data-lang={locale} data-page="home">
     <!-- Top bar -->
     <ToolHeader locale={locale} route="/"><Fragment slot="actions">
 
@@ -430,6 +430,7 @@ const contactHref = deriveLocaleHref(locale, "/contact");
     stage,
     canvas,
     darkMode: document.documentElement.classList.contains("dark"),
+    page: "home",
     ui: {
       toolButtons: {
         select: q<HTMLButtonElement>("tool-select"),

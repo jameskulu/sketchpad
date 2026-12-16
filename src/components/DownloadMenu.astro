@@ -53,6 +53,8 @@ const toolUi = toolUiFor(locale);
   @media(prefers-reduced-motion:reduce) { #download-menu:popover-open { animation:none; } }
 </style>
 <script>
+  import { track } from "../lib/analytics";
+
   const trigger = document.getElementById("download-menu-trigger");
   const menu = document.getElementById("download-menu");
   if (trigger instanceof HTMLButtonElement && menu) {
@@ -76,7 +78,12 @@ const toolUi = toolUiFor(locale);
     shareLinkBtn?.addEventListener("click", (e) => {
       e.preventDefault();
       close(false);
+      track("share_link_opened", { page: document.getElementById("app")?.dataset.page || "unknown", source: "download_menu" });
       window.dispatchEvent(new CustomEvent("sketchpad:opensharelink"));
+    });
+    const printBtn = document.getElementById("download-print-btn");
+    printBtn?.addEventListener("click", () => {
+      track("print_pdf", { page: document.getElementById("app")?.dataset.page || "unknown" });
     });
     trigger.addEventListener("keydown", (event) => {
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {

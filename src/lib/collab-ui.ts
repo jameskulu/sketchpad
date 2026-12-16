@@ -3,6 +3,7 @@ import type { Sketchpad } from "./sketchpad";
 import { uiFor } from "../i18n/ui";
 import type { Locale } from "../i18n/locales";
 import { isReadOnlyUrl } from "./share-link";
+import { track } from "./analytics";
 
 export function initCollabUI(pad: Sketchpad, locale: Locale = "en"): CollabManager {
   const ui = uiFor(locale);
@@ -69,6 +70,11 @@ export function initCollabUI(pad: Sketchpad, locale: Locale = "en"): CollabManag
       if (readonlyPreviewBtn) {
         readonlyPreviewBtn.href = url;
       }
+      track("share_link_created", {
+        page: document.getElementById("app")?.dataset.page || "unknown",
+        mode: "readonly_snapshot",
+        had_collab_room: Boolean(collab && collab.getStatus() !== "disconnected"),
+      });
     }
     return url;
   }
@@ -102,6 +108,7 @@ export function initCollabUI(pad: Sketchpad, locale: Locale = "en"): CollabManag
     if (!readonlyLinkInput?.value) return;
     try {
       await navigator.clipboard.writeText(readonlyLinkInput.value);
+      track("share_link_copied", { page: document.getElementById("app")?.dataset.page || "unknown" });
       readonlyCopyBtn.textContent = ui.collab.copied;
       if (readonlyCopyNotice) readonlyCopyNotice.hidden = false;
       setTimeout(() => {
@@ -111,7 +118,12 @@ export function initCollabUI(pad: Sketchpad, locale: Locale = "en"): CollabManag
     } catch {
       readonlyLinkInput.select();
       document.execCommand("copy");
+      track("share_link_copied", { page: document.getElementById("app")?.dataset.page || "unknown" });
     }
+  });
+
+  readonlyPreviewBtn?.addEventListener("click", () => {
+    track("share_link_preview_opened", { page: document.getElementById("app")?.dataset.page || "unknown" });
   });
 
   window.addEventListener("sketchpad:opensharelink", async () => {
@@ -181,6 +193,9 @@ export function initCollabUI(pad: Sketchpad, locale: Locale = "en"): CollabManag
       currentPeers = peers;
       pad.updateCollabPeers(peers);
       renderActiveUsers(peers);
+      const count = peers.length;
+      const bucket = count <= 1 ? "1" : count === 2 ? "2" : count === 3 ? "3" : count === 4 ? "4" : "5+";
+      track("collab_peer_count", { page: document.getElementById("app")?.dataset.page || "unknown", peer_count: count, peer_bucket: bucket });
     },
 
     onStreamDraw: (peerId, pendingEl, pendingEr) => {
@@ -312,8 +327,10 @@ export function initCollabUI(pad: Sketchpad, locale: Locale = "en"): CollabManag
         if (followPillText) followPillText.textContent = ui.collab.viewingPeer(peerName || "Peer");
         if (followPillDot && peerColor) followPillDot.style.backgroundColor = peerColor;
       }
+      track("collab_follow_user_toggled", { page: document.getElementById("app")?.dataset.page || "unknown", following: true });
     } else {
       if (followPill) followPill.hidden = true;
+      track("collab_follow_user_toggled", { page: document.getElementById("app")?.dataset.page || "unknown", following: false });
     }
     renderActiveUsers(currentPeers);
   });
@@ -330,6 +347,7 @@ export function initCollabUI(pad: Sketchpad, locale: Locale = "en"): CollabManag
       dialog.close();
     } else {
       dialog?.showModal();
+      track("collab_dialog_opened", { page: document.getElementById("app")?.dataset.page || "unknown" });
     }
   });
 
@@ -349,6 +367,7 @@ export function initCollabUI(pad: Sketchpad, locale: Locale = "en"): CollabManag
     startBtn.textContent = ui.collab.startingSession;
     try {
       await collab.startRoom();
+      track("collab_session_started", { page: document.getElementById("app")?.dataset.page || "unknown" });
     } finally {
       startBtn.disabled = false;
       startBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> ${ui.collab.startLiveSession}`;
@@ -359,6 +378,7 @@ export function initCollabUI(pad: Sketchpad, locale: Locale = "en"): CollabManag
     const updated = nameInputActive?.value.trim();
     if (updated) {
       collab.setLocalName(updated);
+      track("collab_name_saved", { page: document.getElementById("app")?.dataset.page || "unknown" });
       saveNameBtn.textContent = ui.collab.savedName;
       setTimeout(() => {
         if (saveNameBtn) saveNameBtn.textContent = ui.collab.saveName;
@@ -370,6 +390,7 @@ export function initCollabUI(pad: Sketchpad, locale: Locale = "en"): CollabManag
     if (!shareLinkInput?.value) return;
     try {
       await navigator.clipboard.writeText(shareLinkInput.value);
+      track("collab_link_copied", { page: document.getElementById("app")?.dataset.page || "unknown" });
       copyBtn.textContent = ui.collab.copied;
       if (copyNotice) copyNotice.hidden = false;
       setTimeout(() => {
@@ -379,12 +400,14 @@ export function initCollabUI(pad: Sketchpad, locale: Locale = "en"): CollabManag
     } catch {
       shareLinkInput.select();
       document.execCommand("copy");
+      track("collab_link_copied", { page: document.getElementById("app")?.dataset.page || "unknown" });
     }
   });
 
   stopBtn?.addEventListener("click", () => {
     collab.leaveRoom();
     pad.followPeer(null);
+    track("collab_session_stopped", { page: document.getElementById("app")?.dataset.page || "unknown" });
     dialog?.close();
   });
 
@@ -398,6 +421,11 @@ export function initCollabUI(pad: Sketchpad, locale: Locale = "en"): CollabManag
         (pad as any).setReadOnly(true);
       }
       collab.joinRoom(match[1]);
+      track("collab_joined", {
+        page: document.getElementById("app")?.dataset.page || "unknown",
+        role: "guest",
+        readonly: isReadOnly,
+      });
     }
   }
 

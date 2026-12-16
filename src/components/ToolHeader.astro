@@ -429,6 +429,7 @@ const ui = uiFor(locale);
 </style>
 
 <script>
+  import { track } from "../lib/analytics";
   function setupThemeToggle() {
     const btn = document.getElementById("theme-toggle-btn");
     if (!btn) return;
@@ -457,10 +458,26 @@ const ui = uiFor(locale);
       if (win.__sketchpad?.setDarkMode) {
         win.__sketchpad.setDarkMode(nextDark, true);
       }
+
+      track("theme_toggled", {
+        theme: nextDark ? "dark" : "light",
+        page: document.getElementById("app")?.dataset.page || "unknown",
+      });
+    });
+  }
+
+  function setupBlogTracking() {
+    document.querySelectorAll<HTMLAnchorElement>('a.header-blog-btn[href="/blog/"]').forEach((a) => {
+      if ((a as any).__trackedBlog) return;
+      (a as any).__trackedBlog = true;
+      a.addEventListener("click", () => {
+        track("blog_cta_clicked", { page: document.getElementById("app")?.dataset.page || "unknown", source: "header" });
+      });
     });
   }
 
   setupThemeToggle();
-  document.addEventListener("astro:page-load", setupThemeToggle);
-  document.addEventListener("DOMContentLoaded", setupThemeToggle);
+  setupBlogTracking();
+  document.addEventListener("astro:page-load", () => { setupThemeToggle(); setupBlogTracking(); });
+  document.addEventListener("DOMContentLoaded", () => { setupThemeToggle(); setupBlogTracking(); });
 </script>

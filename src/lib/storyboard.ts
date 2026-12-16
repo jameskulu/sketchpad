@@ -2,6 +2,7 @@ import { invertColorForTheme, invertElementsTheme } from "./color-theme.ts";
 import { parseReadOnlyPayloadFromUrl, createReadOnlyShareUrl, isReadOnlyUrl, type ReadOnlyStoryboardPayload } from "./share-link.ts";
 import { uiFor } from "../i18n/ui.ts";
 import type { Locale } from "../i18n/locales.ts";
+import { track, trackOnce } from "./analytics";
 
 type Point = { x: number; y: number };
 type Stroke = { points: Point[]; color: string; size: number; erase: boolean; tool?: "pencil" | "brush" };
@@ -304,6 +305,7 @@ export function initStoryboard() {
     if (canvases[index].hasPointerCapture(pointer)) canvases[index].releasePointerCapture(pointer);
     draw(canvases[index], draft.scenes[index].strokes, lastPoint ? { x: lastPoint.x, y: lastPoint.y, size, tool, erase } : undefined, isDarkCurrent);
     update(); save();
+    trackOnce("drawing_started:storyboard", "drawing_started", { tool: stroke.erase ? "eraser" : (stroke.tool || "brush"), action: "element", page: "storyboard", locale: document.documentElement.lang });
   };
   const point = (canvas: HTMLCanvasElement, event: PointerEvent): Point => {
     const rect = canvas.getBoundingClientRect();
@@ -359,6 +361,7 @@ export function initStoryboard() {
     select(draft.count - 1); save();
     cards[active].scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     canvases[active].focus({ preventScroll: true });
+    track("storyboard_frame_added", { page: "storyboard", frame_count: draft.count });
   });
   const setTool = (mode: "pencil" | "brush" | "eraser") => {
     erase = mode === "eraser";
@@ -397,6 +400,7 @@ export function initStoryboard() {
     if (!source.length) return;
     target.push(draft.scenes[active].strokes.slice()); draft.scenes[active].strokes = source.pop()!;
     draw(canvases[active], draft.scenes[active].strokes); update(); save();
+    track(back ? "undo" : "redo", { page: "storyboard" });
   };
   undo.addEventListener("click", () => { if (!isReadOnly) step(true); });
   redo.addEventListener("click", () => { if (!isReadOnly) step(false); });
@@ -404,6 +408,7 @@ export function initStoryboard() {
   q("story-clear-cancel").addEventListener("click", () => dialog.close());
   q("story-clear-confirm").addEventListener("click", () => {
     remember(active); draft.scenes[active].strokes = []; draw(canvases[active], []); dialog.close(); update(); save();
+    track("canvas_cleared", { page: "storyboard", had_content: true });
   });
   document.addEventListener("keydown", event => {
     if (isReadOnly) {
@@ -464,11 +469,14 @@ export function initStoryboard() {
       const blob = await new Promise<Blob>((resolve, reject) => output.toBlob(value => value ? resolve(value) : reject(new Error("Export failed")), "image/png"));
       const url = URL.createObjectURL(blob); const link = document.createElement("a");
       link.href = url; link.download = `${(draft.title.trim() || "storyboard").replace(/[^a-z0-9_-]+/gi, "-").slice(0, 80)}.png`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      track("export_png", { page: "storyboard", format: "png" });
+      track("storyboard_exported", { page: "storyboard", format: "png" });
     } catch { status.textContent = "Download failed. Please try again."; }
     finally { download.disabled = false; }
   });
   const printStoryboard = () => {
     finish(); captions.forEach(caption => { caption.style.height = "auto"; caption.style.height = `${caption.scrollHeight}px`; }); window.print();
+    track("print_pdf", { page: "storyboard" });
   };
   q("story-print").addEventListener("click", printStoryboard);
   q("download-print-btn").addEventListener("click", printStoryboard);
@@ -545,6 +553,7 @@ export function initStoryboard() {
           draft.darkMode = isDarkCurrent;
         }
         applyReadOnlyLock();
+        track("shared_link_viewed", { page: "storyboard", has_room: window.location.hash.includes("room=") });
         canvases.forEach((canvas, index) => {
           draw(canvas, draft.scenes[index].strokes, undefined, isDarkCurrent);
           captions[index].value = draft.scenes[index].caption;

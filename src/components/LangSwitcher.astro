@@ -66,6 +66,8 @@ const currentNative = LOCALES.find((l) => l.code === locale)?.native ?? "English
 </style>
 
 <script>
+  import { track } from "../lib/analytics";
+
   document.querySelectorAll<HTMLElement>(".lang-switcher").forEach((root) => {
     const toggle = root.querySelector<HTMLButtonElement>("[data-lang-toggle]");
     const menu = root.querySelector<HTMLElement>("[data-lang-menu]");
@@ -83,6 +85,18 @@ const currentNative = LOCALES.find((l) => l.code === locale)?.native ?? "English
         toggle.setAttribute("aria-expanded", String(open));
       });
     }
+
+    root.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((a) => {
+      a.addEventListener("click", () => {
+        const to = new URL(a.href, window.location.origin).pathname.split("/").filter(Boolean)[0] || "en";
+        const from = root.dataset.locale || "unknown";
+        track("language_changed", {
+          from_locale: from,
+          to_locale: to,
+          page: document.getElementById("app")?.dataset.page || "unknown",
+        });
+      });
+    });
   });
 
   document.addEventListener("click", (e) => {

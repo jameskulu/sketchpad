@@ -169,3 +169,16 @@ const items = [
     });
   }
 </script>
+
+<script>
+  import { track } from "../lib/analytics";
+  document.querySelectorAll<HTMLAnchorElement>(".space-card").forEach((a) => {
+    a.addEventListener("click", () => {
+      track("board_switched", {
+        from_board: window.location.pathname.replace(/\/$/, "") || "/",
+        to_board: (a.getAttribute("href") || "").replace(/\/$/, "") || "/",
+        page: document.getElementById("app")?.dataset.page || "unknown",
+      });
+    });
+  });
+</script>

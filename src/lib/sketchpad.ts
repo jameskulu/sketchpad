@@ -20,6 +20,7 @@ import { downloadSvg } from "./svg-export";
 import type { CollabManager, CollabUser } from "./collab";
 import { invertColorForTheme, invertElementsTheme } from "./color-theme";
 import { parseReadOnlyPayloadFromUrl, createReadOnlyShareUrl, isReadOnlyUrl, type ReadOnlySketchpadPayload } from "./share-link";
+import { track, trackOnce } from "./analytics";
 
 export interface SketchpadUI {
   toolButtons: Partial<Record<ToolId, HTMLButtonElement>>;
@@ -103,6 +104,8 @@ export interface SketchpadOptions {
   autosaveKey?: string;
   /** initial dark mode */
   darkMode?: boolean;
+  /** Analytics page label (e.g. "home", "drawing_board") */
+  page?: string;
 }
 
 const HISTORY_LIMIT = 120;
@@ -200,6 +203,7 @@ export class Sketchpad {
 
   private gridConfig: GridConfig | null = null;
   private autosaveKey = DEFAULT_AUTOSAVE_KEY;
+  private pageName = "unknown";
 
   private collabManager: CollabManager | null = null;
   private remotePeers: CollabUser[] = [];
@@ -439,6 +443,7 @@ export class Sketchpad {
   } | null = null;
   private panningId: number | null = null;
   private drawingId: number | null = null;
+  private hasTrackedDrawingStart = false;
   private touchPinching = false;
   private spaceKeyDown = false;
   private rafPending = false;
@@ -474,6 +479,7 @@ export class Sketchpad {
     }
     this.gridConfig = opts.grid ?? null;
     if (opts.autosaveKey) this.autosaveKey = opts.autosaveKey;
+    if (opts.page) this.pageName = opts.page;
     if (opts.darkMode !== undefined) {
       this.darkMode = opts.darkMode;
       this.canvasBgColor = this.darkMode ? "#121212" : "#ffffff";
@@ -509,6 +515,7 @@ export class Sketchpad {
     const hasReadOnly = isReadOnlyUrl(hashOrQuery);
     if (hasReadOnly) {
       this.setReadOnly(true);
+      track("shared_link_viewed", { page: this.pageName, has_room: hashOrQuery.includes("room=") });
       this.loadReadOnlyFromUrl().then((loaded) => {
         if (!loaded) this.load();
       });
@@ -790,6 +797,7 @@ export class Sketchpad {
     this.markDirty();
     this.rim();
     this.emit();
+    track("undo", { page: this.pageName });
   }
 
   redo(): void {
@@ -805,6 +813,7 @@ export class Sketchpad {
     this.markDirty();
     this.rim();
     this.emit();
+    track("redo", { page: this.pageName });
   }
 
   clear(): void {
@@ -822,6 +831,7 @@ export class Sketchpad {
     this.deselect();
     this.rim();
     this.emit();
+    track("canvas_cleared", { page: this.pageName, had_content: true });
     if (this.collabManager) {
       this.collabManager.broadcastClear();
     }
@@ -2405,6 +2415,19 @@ export class Sketchpad {
     }
   }
 
+  private trackDrawCommit(kind: "element" | "erase" | "text"): void {
+    if (this.hasTrackedDrawingStart) return;
+    this.hasTrackedDrawingStart = true;
+    const detail = { tool: this.tool, kind, page: this.pageName };
+    this.stage.dispatchEvent(new CustomEvent("sketchpad:drawing-started", { detail }));
+    trackOnce(`drawing_started:${this.pageName}`, "drawing_started", {
+      tool: this.tool,
+      action: kind,
+      page: this.pageName,
+      locale: typeof document !== "undefined" ? document.documentElement.lang : undefined,
+    });
+  }
+
   private commitDrawing(): void {
     if (this.tool === "eraser" && this.pendingEr) {
       this.pendingEr.z = ++this.zSeq;
@@ -2412,6 +2435,7 @@ export class Sketchpad {
       this.erasures.push(this.pendingEr);
       this.pendingEr = null;
       this.pushHistory();
+      this.trackDrawCommit("erase");
       if (this.collabManager) {
         this.collabManager.broadcastElementAdd(undefined, createdEr);
         this.collabManager.broadcastStreamDraw(null, null);
@@ -2428,6 +2452,7 @@ export class Sketchpad {
       this.elements.push(this.pendingEl);
       this.pendingEl = null;
       this.pushHistory();
+      this.trackDrawCommit("element");
       if (this.collabManager) {
         this.collabManager.broadcastElementAdd(created, undefined);
         this.collabManager.broadcastStreamDraw(null, null);
@@ -2634,6 +2659,7 @@ export class Sketchpad {
     if (el) {
       el.text = raw;
       this.pushHistory();
+      this.trackDrawCommit("text");
     } else if (raw.trim().length > 0) {
       this.elements.push({
         id: nextId(),
@@ -2647,6 +2673,7 @@ export class Sketchpad {
         z: ++this.zSeq,
       });
       this.pushHistory();
+      this.trackDrawCommit("text");
     }
     this.rim();
     this.emit();
@@ -2673,15 +2700,16 @@ export class Sketchpad {
     ui.undoBtn.addEventListener("click", () => this.undo());
     ui.redoBtn.addEventListener("click", () => this.redo());
     ui.deleteBtn.addEventListener("click", () => this.deleteSelection());
-    ui.zoomOutBtn.addEventListener("click", () => this.zoomBy(1 / 1.25));
-    ui.zoomInBtn.addEventListener("click", () => this.zoomBy(1.25));
-    ui.zoomFitBtn.addEventListener("click", () => this.fitToView());
-    ui.zoom100Btn.addEventListener("click", () => this.zoom100());
+    ui.zoomOutBtn.addEventListener("click", () => { this.zoomBy(1 / 1.25); track("zoom_changed", { action: "out", page: this.pageName }); });
+    ui.zoomInBtn.addEventListener("click", () => { this.zoomBy(1.25); track("zoom_changed", { action: "in", page: this.pageName }); });
+    ui.zoomFitBtn.addEventListener("click", () => { this.fitToView(); track("zoom_changed", { action: "fit", page: this.pageName }); });
+    ui.zoom100Btn.addEventListener("click", () => { this.zoom100(); track("zoom_changed", { action: "reset", page: this.pageName }); });
     ui.clearBtn.addEventListener("click", () => this.clear());
     ui.gridBtn.addEventListener("click", () => {
       this.gridOn = !this.gridOn;
       this.rim();
       this.emit();
+      track("grid_toggled", { enabled: this.gridOn, page: this.pageName });
     });
     ui.fullscreenBtn.addEventListener("click", () => this.toggleFullscreen());
     ui.fullscreenBtnMobile.addEventListener("click", () => this.toggleFullscreen());
@@ -2689,18 +2717,33 @@ export class Sketchpad {
     if (ui.downloadSvgBtn) ui.downloadSvgBtn.addEventListener("click", () => this.exportSVG());
 
     ui.swatches.forEach((sw) => {
-      sw.addEventListener("click", () => this.setColor(sw.dataset.color ?? "#0d253d"));
+      sw.addEventListener("click", () => {
+        const color = sw.dataset.color ?? "#0d253d";
+        this.setColor(color);
+        if (color === "rainbow") track("kids_rainbow_selected", { page: this.pageName });
+        track("color_changed", { color_source: color === "rainbow" ? "rainbow" : "swatch", page: this.pageName });
+      });
     });
-    ui.colorInput.addEventListener("input", () => this.setColor(ui.colorInput.value));
+    ui.colorInput.addEventListener("input", () => {
+      this.setColor(ui.colorInput.value);
+      track("color_changed", { color_source: "custom", page: this.pageName });
+    });
     ui.sizeSlider.addEventListener("input", () => this.sizeFromSlider());
+    ui.sizeSlider.addEventListener("change", () => {
+      track("tool_setting_changed", { setting: "size", value: this.sizes[this.tool] ?? 0, page: this.pageName });
+    });
     ui.opacitySlider.addEventListener("input", () => {
       this.opacity = Number(ui.opacitySlider.value) / 100;
       this.emit();
+    });
+    ui.opacitySlider.addEventListener("change", () => {
+      track("tool_setting_changed", { setting: "opacity", value: this.opacity, page: this.pageName });
     });
     ui.fillToggle.addEventListener("click", () => {
       this.filled = !this.filled;
       ui.fillToggle.classList.toggle("is-active", this.filled);
       this.emit();
+      track("tool_setting_changed", { setting: "fill", value: this.filled, page: this.pageName });
     });
 
     const updateFullscreenUI = (): void => {
@@ -2722,10 +2765,14 @@ export class Sketchpad {
   setTool(tool: ToolId): void {
     this.commitText();
     if (tool !== "select") this.deselect();
+    const changed = this.tool !== tool;
     this.tool = tool;
     this.syncSizeUI();
     this.updateCursor();
     this.emit();
+    if (changed) {
+      track("tool_selected", { tool, page: this.pageName });
+    }
   }
 
   setColor(c: string): void {
@@ -2857,6 +2904,7 @@ export class Sketchpad {
       msRequestFullscreen?: () => Promise<void>;
     };
     const isPseudo = app.classList.contains("pseudo-fullscreen");
+    track("fullscreen_toggled", { enabled: !(isNativeFs || isPseudo), page: this.pageName });
 
     if (isNativeFs) {
       if (document.exitFullscreen) {
@@ -2915,10 +2963,12 @@ export class Sketchpad {
     a.download = name;
     a.href = c.toDataURL("image/png");
     a.click();
+    track("export_png", { page: this.pageName, format: "png" });
   }
 
   exportSVG(): void {
     downloadSvg(this.elements, this.erasures, this.canvasBgColor || (this.darkMode ? "#121212" : "#ffffff"));
+    track("export_svg", { page: this.pageName, format: "svg" });
   }
 
   private bindKeys(): void {

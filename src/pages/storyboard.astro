@@ -13,7 +13,7 @@ const faqs = [
 const faqData = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
 ---
 <Layout title="Free Online Storyboard Maker — Draw Scenes & Add Frames" description="Create a hand-drawn storyboard online for free. Add frames one at a time, sketch scenes, write captions, and download your sequence. No account needed." locale="en" route="/storyboard" alternates={false} structuredData={faqData}>
-  <div id="storyboard-app">
+  <div id="storyboard-app" data-page="storyboard">
     <ToolHeader locale="en" route="/storyboard" languageRoute="/" statusId="story-save" statusText="Saved on this device" svg={false} print={true} />
     <main class="story-main">
       <div class="intro"><div><p class="eyebrow">A LITTLE STRUCTURE. A BIG IDEA.</p><p class="hero-title">Your story starts here.</p><p>Sketch the moment. Add a few words. See the whole story.</p></div></div>
