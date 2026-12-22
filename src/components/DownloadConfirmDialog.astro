@@ -61,7 +61,12 @@ const toolUi = toolUiFor(locale);
     const goBtn = document.getElementById("download-confirm-go");
     const cancelBtn = document.getElementById("download-confirm-cancel");
     const closeBtn = document.getElementById("download-confirm-close");
-    const adVisible = () => window.matchMedia("(min-width: 800px)").matches;
+    const adWrap = dialog.querySelector(".download-confirm-ad");
+    const syncAdVisibility = () => {
+      const fits = !!adWrap && adWrap.clientWidth >= 728 && adWrap.clientHeight >= 90;
+      if (adWrap) adWrap.hidden = !fits;
+      return fits;
+    };
     let pendingFormat = "png";
     let adRequested = false;
 
@@ -79,8 +84,9 @@ const toolUi = toolUiFor(locale);
       }
       event.preventDefault();
       dialog.showModal();
-      // 728x90 needs >=800px viewport; only push once and only when visible.
-      if (adVisible() && !adRequested) {
+      // 728x90 needs >=728px of real space; only push once and only when it fits.
+      const fits = syncAdVisibility();
+      if (fits && !adRequested) {
         adRequested = true;
         (adsbygoogle = window.adsbygoogle || []).push({});
       }
@@ -96,6 +102,9 @@ const toolUi = toolUiFor(locale);
       const format = pendingFormat;
       close();
       window.dispatchEvent(new CustomEvent("sketchpad:performdownload", { detail: { format } }));
+    });
+    window.addEventListener("resize", () => {
+      if (dialog.open) syncAdVisibility();
     });
     cancelBtn && cancelBtn.addEventListener("click", close);
     closeBtn && closeBtn.addEventListener("click", close);
@@ -116,9 +125,11 @@ const toolUi = toolUiFor(locale);
     background: transparent;
     padding: 0;
     max-width: min(792px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
     width: 100%;
     box-shadow: none;
     margin: auto;
+    overflow: auto;
   }
   .download-confirm-dialog::backdrop {
     background: rgba(13, 37, 61, 0.45);
@@ -172,10 +183,19 @@ const toolUi = toolUiFor(locale);
   .download-confirm-ad {
     display: none;
     justify-content: center;
+    width: 100%;
+    max-width: 752px;
     margin: 16px auto;
+    overflow: hidden;
+  }
+  .download-confirm-ad :global(ins.adsbygoogle) {
+    flex: none;
+  }
+  .download-confirm-ad[hidden] {
+    display: none;
   }
   @media (min-width: 800px) {
-    .download-confirm-ad {
+    .download-confirm-ad:not([hidden]) {
       display: flex;
     }
   }
