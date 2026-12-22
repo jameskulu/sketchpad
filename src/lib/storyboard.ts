@@ -433,7 +433,7 @@ export function initStoryboard() {
       event.preventDefault(); download.click();
     }
   });
-  download.addEventListener("click", async () => {
+  const performDownload = async () => {
     finish(); download.disabled = true;
     try {
       await document.fonts.ready;
@@ -473,6 +473,15 @@ export function initStoryboard() {
       track("storyboard_exported", { page: "storyboard", format: "png" });
     } catch { status.textContent = "Download failed. Please try again."; }
     finally { download.disabled = false; }
+  };
+  download.addEventListener("click", () => {
+    const event = new CustomEvent("sketchpad:confirmdownload", { detail: { format: "png" }, cancelable: true });
+    const handled = !window.dispatchEvent(event);
+    if (!handled) void performDownload();
+  });
+  window.addEventListener("sketchpad:performdownload", (event) => {
+    const detail = (event as CustomEvent<{ format?: string }>).detail;
+    if ((detail?.format ?? "png") === "png") void performDownload();
   });
   const printStoryboard = () => {
     finish(); captions.forEach(caption => { caption.style.height = "auto"; caption.style.height = `${caption.scrollHeight}px`; }); window.print();

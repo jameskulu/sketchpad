@@ -2,6 +2,7 @@
 import ToolBoardNav from "./ToolBoardNav.astro";
 import LangSwitcher from "./LangSwitcher.astro";
 import DownloadMenu from "./DownloadMenu.astro";
+import DownloadConfirmDialog from "./DownloadConfirmDialog.astro";
 import { uiFor } from "../i18n/ui";
 import { deriveLocaleHref, type Locale } from "../i18n/locales";
 interface Props {
@@ -240,6 +241,7 @@ const ui = uiFor(locale);
     </div>
   </dialog>
 </header>
+<DownloadConfirmDialog locale={locale} />
 <style>
   .tool-header { position:relative; z-index:40; flex-shrink:0; border-bottom:1px solid var(--color-hairline); background:#ffffffF2; backdrop-filter:blur(12px); }
   .header-main { height:48px; display:flex; align-items:center; gap:6px; padding:0 16px; }

@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Icon from "./Icon.astro";
 import ToolHeader from "./ToolHeader.astro";
+import SidebarAd from "./SidebarAd.astro";
 import SeoContent from "./SeoContent.astro";
 
 
@@ -259,6 +260,8 @@ const contactHref = deriveLocaleHref(locale, "/contact");
             <span aria-hidden="true" class="text-ink-mute">{ui.canvas.fillOff}</span>
           </button>
         </div>
+
+        <SidebarAd />
 
         <div class="mt-auto rounded-lg bg-canvas-soft p-3">
           <p class="text-[11px] leading-relaxed text-ink-mute">

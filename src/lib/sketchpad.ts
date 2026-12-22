@@ -2713,8 +2713,12 @@ export class Sketchpad {
     });
     ui.fullscreenBtn.addEventListener("click", () => this.toggleFullscreen());
     ui.fullscreenBtnMobile.addEventListener("click", () => this.toggleFullscreen());
-    ui.downloadBtn.addEventListener("click", () => this.exportPNG());
-    if (ui.downloadSvgBtn) ui.downloadSvgBtn.addEventListener("click", () => this.exportSVG());
+    ui.downloadBtn.addEventListener("click", () => this.requestDownload("png"));
+    if (ui.downloadSvgBtn) ui.downloadSvgBtn.addEventListener("click", () => this.requestDownload("svg"));
+    window.addEventListener("sketchpad:performdownload", (event) => {
+      const detail = (event as CustomEvent<{ format?: string }>).detail;
+      this.performDownload(detail?.format === "svg" ? "svg" : "png");
+    });
 
     ui.swatches.forEach((sw) => {
       sw.addEventListener("click", () => {
@@ -2936,6 +2940,21 @@ export class Sketchpad {
     }
   }
 
+  /** Ask the download confirmation interstitial to approve an export before running it. */
+  requestDownload(format: "png" | "svg"): void {
+    const event = new CustomEvent("sketchpad:confirmdownload", {
+      detail: { format },
+      cancelable: true,
+    });
+    const handled = !window.dispatchEvent(event);
+    if (!handled) this.performDownload(format);
+  }
+
+  performDownload(format: "png" | "svg"): void {
+    if (format === "svg") this.exportSVG();
+    else this.exportPNG();
+  }
+
   exportPNG(): void {
     const b = contentBounds(this.elements) ?? { x: -200, y: -200, w: 400, h: 400 };
     let es = 2;
@@ -2992,7 +3011,7 @@ export class Sketchpad {
           this.toggleFullscreen();
         } else if (mod && e.key.toLowerCase() === "d") {
           e.preventDefault();
-          this.exportPNG();
+          this.requestDownload("png");
         }
         return;
       }
@@ -3020,7 +3039,7 @@ export class Sketchpad {
       }
       if (mod && e.key.toLowerCase() === "d") {
         e.preventDefault();
-        this.exportPNG();
+        this.requestDownload("png");
         return;
       }
       if (mod && e.key.toLowerCase() === "a") {
